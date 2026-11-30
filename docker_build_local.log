@@ -1,0 +1,1055 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.public
+#1 transferring dockerfile: 3.20kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/ensemblorg/ensembl-vep:release_115.0
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [ 1/14] FROM docker.io/ensemblorg/ensembl-vep:release_115.0@sha256:b156136b0c80cbc244512156d65047f49f1bab416cd3ba3b23812774909ca3b9
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 809B done
+#5 DONE 0.0s
+
+#6 [ 2/14] RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates bzip2 unzip procps && rm -rf /var/lib/apt/lists/*
+#6 0.223 Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#6 0.226 Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#6 0.269 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#6 0.338 Get:4 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#6 0.345 Get:5 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [96.7 kB]
+#6 0.375 Get:6 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,583 kB]
+#6 0.443 Get:7 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#6 0.485 Get:8 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+#6 0.729 Get:9 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,344 kB]
+#6 0.782 Get:10 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#6 0.843 Get:11 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,184 kB]
+#6 2.223 Get:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#6 2.223 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,919 kB]
+#6 2.446 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+#6 2.448 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,645 kB]
+#6 2.523 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,489 kB]
+#6 2.894 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#6 2.895 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#6 3.130 Fetched 49.8 MB in 3s (17.0 MB/s)
+#6 3.130 Reading package lists...
+#6 3.877 Reading package lists...
+#6 4.593 Building dependency tree...
+#6 4.733 Reading state information...
+#6 4.840 procps is already the newest version (2:3.3.17-6ubuntu2.1).
+#6 4.840 unzip is already the newest version (6.0-26ubuntu3.2).
+#6 4.840 The following additional packages will be installed:
+#6 4.841   libbz2-1.0 libbz2-dev libcurl4
+#6 4.866 The following packages will be upgraded:
+#6 4.866   bzip2 ca-certificates curl libbz2-1.0 libbz2-dev libcurl4
+#6 4.919 6 upgraded, 0 newly installed, 0 to remove and 136 not upgraded.
+#6 4.919 Need to get 720 kB of archives.
+#6 4.919 After this operation, 68.6 kB disk space will be freed.
+#6 4.919 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 bzip2 amd64 1.0.8-5ubuntu0.1 [34.8 kB]
+#6 4.926 Get:2 http://security.ubuntu.com/ubuntu jammy-security/main amd64 ca-certificates all 20261130ubuntu0.22.04.1 [131 kB]
+#6 4.945 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbz2-dev amd64 1.0.8-5ubuntu0.1 [32.5 kB]
+#6 4.952 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbz2-1.0 amd64 1.0.8-5ubuntu0.1 [34.5 kB]
+#6 4.960 Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 curl amd64 7.81.0-1ubuntu1.30 [194 kB]
+#6 4.977 Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl4 amd64 7.81.0-1ubuntu1.30 [293 kB]
+#6 5.094 debconf: delaying package configuration, since apt-utils is not installed
+#6 5.119 Fetched 720 kB in 0s (5,702 kB/s)
+#6 5.137 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 19439 files and directories currently installed.)
+#6 5.147 Preparing to unpack .../bzip2_1.0.8-5ubuntu0.1_amd64.deb ...
+#6 5.156 Unpacking bzip2 (1.0.8-5ubuntu0.1) over (1.0.8-5build1) ...
+#6 5.201 Preparing to unpack .../libbz2-dev_1.0.8-5ubuntu0.1_amd64.deb ...
+#6 5.209 Unpacking libbz2-dev:amd64 (1.0.8-5ubuntu0.1) over (1.0.8-5build1) ...
+#6 5.244 Preparing to unpack .../libbz2-1.0_1.0.8-5ubuntu0.1_amd64.deb ...
+#6 5.255 Unpacking libbz2-1.0:amd64 (1.0.8-5ubuntu0.1) over (1.0.8-5build1) ...
+#6 5.296 Setting up libbz2-1.0:amd64 (1.0.8-5ubuntu0.1) ...
+#6 5.334 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 19439 files and directories currently installed.)
+#6 5.343 Preparing to unpack .../ca-certificates_20261130ubuntu0.22.04.1_all.deb ...
+#6 5.351 Unpacking ca-certificates (20261130ubuntu0.22.04.1) over (20240203~22.04.1) ...
+#6 5.549 Preparing to unpack .../curl_7.81.0-1ubuntu1.30_amd64.deb ...
+#6 5.557 Unpacking curl (7.81.0-1ubuntu1.30) over (7.81.0-1ubuntu1.20) ...
+#6 5.597 Preparing to unpack .../libcurl4_7.81.0-1ubuntu1.30_amd64.deb ...
+#6 5.605 Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.30) over (7.81.0-1ubuntu1.20) ...
+#6 5.648 Setting up bzip2 (1.0.8-5ubuntu0.1) ...
+#6 5.657 Setting up ca-certificates (20261130ubuntu0.22.04.1) ...
+#6 5.721 debconf: unable to initialize frontend: Dialog
+#6 5.721 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 5.721 debconf: falling back to frontend: Readline
+#6 6.930 Setting up libcurl4:amd64 (7.81.0-1ubuntu1.30) ...
+#6 6.937 Setting up curl (7.81.0-1ubuntu1.30) ...
+#6 6.945 Setting up libbz2-dev:amd64 (1.0.8-5ubuntu0.1) ...
+#6 6.954 Processing triggers for libc-bin (2.35-0ubuntu3.10) ...
+#6 6.973 Processing triggers for ca-certificates (20261130ubuntu0.22.04.1) ...
+#6 6.980 Updating certificates in /etc/ssl/certs...
+#6 7.637 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#6 7.647 17 added, 51 removed; done.
+#6 7.647 Running hooks in /etc/ca-certificates/update.d...
+#6 7.648 done.
+#6 DONE 7.7s
+
+#7 [ 3/14] RUN curl -fsSL https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /usr/local/bin --strip-components=1 bin/micromamba
+#7 DONE 0.9s
+
+#8 [ 4/14] RUN micromamba create -y -p /opt/vacs     -c conda-forge -c bioconda --strict-channel-priority     python=3.8.19 pip star=2.7.10a bwa=0.7.17 bcftools=1.18     htslib=1.18 bbmap=38.95 fastqc=0.11.9 openjdk=17 &&     micromamba clean -a -y
+#8 0.324 Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+#8 0.421 Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (0.1 sec)
+#8 0.421 Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+#8 0.546 Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.1 sec)
+#8 0.546 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#8 2.298 Fetching and Parsing Packages' Shards                                                     ✔ Done (1.8 sec)
+#8 2.417 Fetch Shard Index for bioconda/linux-64                                                         ⧖ Starting
+#8 2.502 Fetch Shard Index for bioconda/linux-64                                                   ✔ Done (0.1 sec)
+#8 2.502 Fetch Shard Index for bioconda/noarch                                                           ⧖ Starting
+#8 2.591 Fetch Shard Index for bioconda/noarch                                                     ✔ Done (0.1 sec)
+#8 2.591 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#8 2.884 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.3 sec)
+#8 2.892 Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+#8 2.902 Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+#8 2.902 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#8 4.813 Fetching and Parsing Packages' Shards                                                     ✔ Done (1.9 sec)
+#8 5.045 Using Cached Shard Index for bioconda/linux-64                                                      ✔ Done
+#8 5.047 Using Cached Shard Index for bioconda/noarch                                                        ✔ Done
+#8 5.047 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#8 5.163 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.1 sec)
+#8 5.175 
+#8 5.175 Resolving Environment                                                                           ⧖ Starting
+#8 5.492 Resolving Environment                                                                     ✔ Done (0.3 sec)
+#8 5.493 
+#8 5.493 Transaction
+#8 5.493 
+#8 5.493   Prefix: /opt/vacs
+#8 5.493 
+#8 5.493   Updating specs:
+#8 5.493 
+#8 5.493    - python=3.8.19
+#8 5.493    - pip
+#8 5.493    - star=2.7.10a
+#8 5.493    - bwa=0.7.17
+#8 5.493    - bcftools=1.18
+#8 5.493    - htslib=1.18
+#8 5.493    - bbmap=38.95
+#8 5.493    - fastqc=0.11.9
+#8 5.493    - openjdk=17
+#8 5.493 
+#8 5.493 
+#8 5.552   Package                           Version  Build                 Channel          Size
+#8 5.552 ──────────────────────────────────────────────────────────────────────────────────────────
+#8 5.552   Install:
+#8 5.552 ──────────────────────────────────────────────────────────────────────────────────────────
+#8 5.552 
+#8 5.552   + _openmp_mutex                       4.5  20_gnu                conda-forge      29kB
+#8 5.552   + alsa-lib                         1.2.11  hd590300_1            conda-forge     555kB
+#8 5.552   + bbmap                             38.95  h5c4e2a8_1            bioconda          9MB
+#8 5.552   + bcftools                           1.18  h8b25389_0            bioconda        961kB
+#8 5.552   + bwa                              0.7.17  he4a0461_11           bioconda        196kB
+#8 5.552   + bzip2                             1.0.8  hda65f42_10           conda-forge     258kB
+#8 5.552   + c-ares                           1.34.9  hebe6cf0_0            conda-forge     234kB
+#8 5.552   + ca-certificates              2026.11.20  hbd8a1cb_0            conda-forge     124kB
+#8 5.552   + cairo                            1.18.0  h3faef2a_0            conda-forge     982kB
+#8 5.552   + expat                            2.11.0  hd2095e1_0            conda-forge     163kB
+#8 5.552   + fastqc                           0.11.9  hdfd78af_1            bioconda         10MB
+#8 5.552   + font-ttf-dejavu-sans-mono          2.37  hab24e00_0            conda-forge     397kB
+#8 5.552   + font-ttf-inconsolata              3.000  h77eed37_0            conda-forge      97kB
+#8 5.552   + font-ttf-source-code-pro          2.038  h77eed37_0            conda-forge     701kB
+#8 5.552   + font-ttf-ubuntu                    0.83  h77eed37_4            conda-forge       2MB
+#8 5.552   + fontconfig                       2.14.2  h14ed4e7_0            conda-forge     272kB
+#8 5.552   + fonts-conda-ecosystem                 1  0                     conda-forge       4kB
+#8 5.552   + fonts-conda-forge                     1  hc364b38_1            conda-forge       4kB
+#8 5.552   + freetype                         2.12.1  h267a509_2            conda-forge     635kB
+#8 5.552   + giflib                            5.2.2  ha257d8a_1            conda-forge      77kB
+#8 5.552   + graphite2                        1.3.15  h54a6638_1            conda-forge     103kB
+#8 5.552   + gsl                                 2.7  he838d99_0            conda-forge       3MB
+#8 5.552   + harfbuzz                          9.0.0  hfac3d4d_0            conda-forge       2MB
+#8 5.552   + htslib                             1.18  h81da01d_0            bioconda          3MB
+#8 5.552   + icu                                73.2  h59595ed_0            conda-forge      12MB
+#8 5.552   + keyutils                          1.6.3  h7cc23a3_1            conda-forge     135kB
+#8 5.552   + krb5                             1.21.3  h659f571_0            conda-forge       1MB
+#8 5.552   + lcms2                              2.16  hb7c19ff_0            conda-forge     245kB
+#8 5.552   + ld_impl_linux-64                 2.46.1  bootstrap_ha15bf96_3  conda-forge     745kB
+#8 5.552   + lerc                              4.3.0  he78707d_0            conda-forge     270kB
+#8 5.552   + libblas                          3.11.0  12_h4a7cf45_openblas  conda-forge      18kB
+#8 5.552   + libcblas                         3.11.0  12_h0358290_openblas  conda-forge      18kB
+#8 5.552   + libcups                           2.3.3  h4637d8d_4            conda-forge       5MB
+#8 5.552   + libcurl                           8.8.0  hca28451_1            conda-forge     410kB
+#8 5.552   + libdeflate                         1.25  hd45a770_1            conda-forge      74kB
+#8 5.552   + libedit                    3.1.20260512  pl5321h373387f_0      conda-forge     136kB
+#8 5.552   + libev                              4.33  h280c20c_3            conda-forge      43kB
+#8 5.552   + libexpat                         2.11.0  hd2095e1_0            conda-forge      84kB
+#8 5.552   + libffi                            3.7.0  h81df57d_1            conda-forge      68kB
+#8 5.552   + libgcc                           16.2.0  ha9f2e26_7            conda-forge       1MB
+#8 5.552   + libgcc-ng                        16.2.0  h69a702a_7            conda-forge      29kB
+#8 5.552   + libgfortran                      16.2.0  h69a702a_7            conda-forge      29kB
+#8 5.552   + libgfortran5                     16.2.0  h6b99dfc_7            conda-forge       3MB
+#8 5.552   + libglib                          2.80.2  hf974151_0            conda-forge       4MB
+#8 5.552   + libgomp                          16.2.0  he0feb66_7            conda-forge     641kB
+#8 5.552   + libiconv                           1.18  h0cb94f2_3            conda-forge     789kB
+#8 5.552   + libjpeg-turbo                     3.2.1  h7cc23a3_0            conda-forge     654kB
+#8 5.552   + liblzma                           5.8.3  hb03c661_1            conda-forge     113kB
+#8 5.552   + liblzma-devel                     5.8.3  hb03c661_1            conda-forge     492kB
+#8 5.552   + libnghttp2                       1.58.0  h47da74e_1            conda-forge     632kB
+#8 5.552   + libnsl                            2.0.1  hb9d3cd8_1            conda-forge      34kB
+#8 5.552   + libopenblas                      0.3.34  pthreads_hf13c14d_2   conda-forge       7MB
+#8 5.552   + libpng                           1.6.43  h2797004_0            conda-forge     288kB
+#8 5.552   + libsqlite                        3.46.0  hde9e2c9_0            conda-forge     865kB
+#8 5.552   + libssh2                          1.11.0  h0841786_0            conda-forge     271kB
+#8 5.552   + libstdcxx                        16.2.0  h934c35e_7            conda-forge       7MB
+#8 5.552   + libstdcxx-ng                     16.2.0  hdf11a46_7            conda-forge      29kB
+#8 5.552   + libtiff                           4.6.0  h1dd3fc0_3            conda-forge     283kB
+#8 5.552   + libuuid                          2.42.4  hcfc3c73_1            conda-forge      36kB
+#8 5.552   + libwebp-base                      1.6.0  hd42ef1d_1            conda-forge     428kB
+#8 5.552   + libxcb                             1.15  h0b41bf4_0            conda-forge     384kB
+#8 5.552   + libxcrypt                        4.4.38  h280c20c_0            conda-forge     102kB
+#8 5.552   + libzlib                          1.2.13  h4ab18f5_6            conda-forge      62kB
+#8 5.552   + ncurses                             6.6  hdb14827_1            conda-forge     911kB
+#8 5.552   + openjdk                         17.0.11  h24d6bf4_0            conda-forge     170MB
+#8 5.552   + openssl                           3.6.5  h781a0a9_0            conda-forge       3MB
+#8 5.552   + pbzip2                           1.1.13  h1fcc475_2            conda-forge      42kB
+#8 5.552   + pcre2                             10.43  hcad00b1_0            conda-forge     951kB
+#8 5.552   + perl                             5.44.0  1_h7cc23a3_perl5      conda-forge      11MB
+#8 5.552   + pip                              24.3.1  pyh8b19718_0          conda-forge       1MB
+#8 5.552   + pixman                           0.46.4  h54a6638_3            conda-forge     377kB
+#8 5.552   + pthread-stubs                       0.4  h7cc23a3_1004         conda-forge      10kB
+#8 5.552   + python                           3.8.19  hd12c33a_0_cpython    conda-forge      22MB
+#8 5.552   + readline                            8.3  hd6e31c0_1            conda-forge     349kB
+#8 5.552   + samtools                           1.18  h50ea8bc_1            bioconda        466kB
+#8 5.552   + setuptools                       75.3.0  pyhd8ed1ab_0          conda-forge     780kB
+#8 5.552   + star                            2.7.10a  h9ee0642_0            bioconda          5MB
+#8 5.552   + tk                               8.6.13  noxft_h4845f30_101    conda-forge       3MB
+#8 5.552   + wheel                            0.45.1  pyhd8ed1ab_0          conda-forge      63kB
+#8 5.552   + xorg-fixesproto                     5.0  hb9d3cd8_1003         conda-forge      11kB
+#8 5.552   + xorg-inputproto                   2.3.2  h7cc23a3_1004         conda-forge      24kB
+#8 5.552   + xorg-kbproto                      1.0.7  hb9d3cd8_1003         conda-forge      30kB
+#8 5.552   + xorg-libice                       1.1.2  h280c20c_0            conda-forge      63kB
+#8 5.552   + xorg-libsm                        1.2.6  h0d788c3_1            conda-forge      31kB
+#8 5.552   + xorg-libx11                       1.8.9  h8ee46fc_0            conda-forge     828kB
+#8 5.552   + xorg-libxau                      1.0.12  h7cc23a3_2            conda-forge      19kB
+#8 5.552   + xorg-libxdmcp                     1.1.5  h7cc23a3_2            conda-forge      23kB
+#8 5.552   + xorg-libxext                      1.3.4  h0b41bf4_2            conda-forge      50kB
+#8 5.552   + xorg-libxfixes                    5.0.3  h7f98852_1004         conda-forge      18kB
+#8 5.552   + xorg-libxi                       1.7.10  h4bc722e_1            conda-forge      47kB
+#8 5.552   + xorg-libxrender                  0.9.11  hd590300_0            conda-forge      38kB
+#8 5.552   + xorg-libxt                        1.3.0  hd590300_1            conda-forge     379kB
+#8 5.552   + xorg-libxtst                      1.2.5  h4bc722e_0            conda-forge      33kB
+#8 5.552   + xorg-recordproto                 1.14.2  hb9d3cd8_1003         conda-forge      10kB
+#8 5.552   + xorg-renderproto                 0.11.1  hb9d3cd8_1003         conda-forge      12kB
+#8 5.552   + xorg-xextproto                    7.3.0  hb9d3cd8_1004         conda-forge      31kB
+#8 5.552   + xorg-xproto                      7.0.31  h7cc23a3_1009         conda-forge      76kB
+#8 5.552   + xz                                5.8.3  ha02ee65_1            conda-forge      24kB
+#8 5.552   + xz-gpl-tools                      5.8.3  ha02ee65_1            conda-forge      40kB
+#8 5.552   + xz-tools                          5.8.3  hb03c661_1            conda-forge      96kB
+#8 5.552   + zlib                             1.2.13  h4ab18f5_6            conda-forge      93kB
+#8 5.552   + zstd                              1.5.6  ha6fb4c9_0            conda-forge     555kB
+#8 5.552 
+#8 5.552   Summary:
+#8 5.552 
+#8 5.552   Install: 102 packages
+#8 5.552 
+#8 5.552   Total download: 305MB
+#8 5.552 
+#8 5.552 ──────────────────────────────────────────────────────────────────────────────────────────
+#8 5.552 
+#8 5.552 
+#8 5.552 warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+#8 5.552 
+#8 5.552 Transaction starting
+#8 18.74 Linking star-2.7.10a-h9ee0642_0
+#8 18.74 Linking font-ttf-dejavu-sans-mono-2.37-hab24e00_0
+#8 18.74 Linking font-ttf-inconsolata-3.000-h77eed37_0
+#8 18.74 Linking font-ttf-source-code-pro-2.038-h77eed37_0
+#8 18.74 Linking font-ttf-ubuntu-0.83-h77eed37_4
+#8 18.74 Linking ca-certificates-2026.11.20-hbd8a1cb_0
+#8 18.75 Linking fonts-conda-forge-1-hc364b38_1
+#8 18.75 Linking fonts-conda-ecosystem-1-0
+#8 18.75 Linking ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3
+#8 18.76 Linking libgomp-16.2.0-he0feb66_7
+#8 18.76 Linking _openmp_mutex-4.5-20_gnu
+#8 18.76 Linking libgcc-16.2.0-ha9f2e26_7
+#8 18.76 Linking xorg-libxau-1.0.12-h7cc23a3_2
+#8 18.76 Linking xorg-libxdmcp-1.1.5-h7cc23a3_2
+#8 18.77 Linking xorg-libice-1.1.2-h280c20c_0
+#8 18.77 Linking libiconv-1.18-h0cb94f2_3
+#8 18.77 Linking c-ares-1.34.9-hebe6cf0_0
+#8 18.78 Linking libev-4.33-h280c20c_3
+#8 18.78 Linking pthread-stubs-0.4-h7cc23a3_1004
+#8 18.78 Linking xorg-xextproto-7.3.0-hb9d3cd8_1004
+#8 18.78 Linking xorg-kbproto-1.0.7-hb9d3cd8_1003
+#8 18.79 Linking xorg-xproto-7.0.31-h7cc23a3_1009
+#8 18.79 Linking xorg-recordproto-1.14.2-hb9d3cd8_1003
+#8 18.79 Linking xorg-inputproto-2.3.2-h7cc23a3_1004
+#8 18.79 Linking xorg-renderproto-0.11.1-hb9d3cd8_1003
+#8 18.79 Linking libgfortran5-16.2.0-h6b99dfc_7
+#8 18.79 Linking giflib-5.2.2-ha257d8a_1
+#8 18.79 Linking libwebp-base-1.6.0-hd42ef1d_1
+#8 18.79 Linking libnsl-2.0.1-hb9d3cd8_1
+#8 18.80 Linking libffi-3.7.0-h81df57d_1
+#8 18.80 Linking ncurses-6.6-hdb14827_1
+#8 19.56 Linking libjpeg-turbo-3.2.1-h7cc23a3_0
+#8 19.56 Linking libexpat-2.11.0-hd2095e1_0
+#8 19.56 Linking libuuid-2.42.4-hcfc3c73_1
+#8 19.56 Linking keyutils-1.6.3-h7cc23a3_1
+#8 19.57 Linking libstdcxx-16.2.0-h934c35e_7
+#8 19.57 Linking bzip2-1.0.8-hda65f42_10
+#8 19.57 Linking libdeflate-1.25-hd45a770_1
+#8 19.57 Linking openssl-3.6.5-h781a0a9_0
+#8 19.59 Linking liblzma-5.8.3-hb03c661_1
+#8 19.59 Linking libgcc-ng-16.2.0-h69a702a_7
+#8 19.59 Linking libxcrypt-4.4.38-h280c20c_0
+#8 19.59 Linking xorg-fixesproto-5.0-hb9d3cd8_1003
+#8 19.59 Linking libgfortran-16.2.0-h69a702a_7
+#8 19.59 Linking readline-8.3-hd6e31c0_1
+#8 19.60 Linking libedit-3.1.20260512-pl5321h373387f_0
+#8 19.60 Linking expat-2.11.0-hd2095e1_0
+#8 19.60 Linking xorg-libsm-1.2.6-h0d788c3_1
+#8 19.60 Linking graphite2-1.3.15-h54a6638_1
+#8 19.60 Linking pixman-0.46.4-h54a6638_3
+#8 19.60 Linking lerc-4.3.0-he78707d_0
+#8 19.61 Linking libstdcxx-ng-16.2.0-hdf11a46_7
+#8 19.61 Linking xz-gpl-tools-5.8.3-ha02ee65_1
+#8 19.61 Linking xz-tools-5.8.3-hb03c661_1
+#8 19.61 Linking liblzma-devel-5.8.3-hb03c661_1
+#8 19.64 Linking alsa-lib-1.2.11-hd590300_1
+#8 19.65 Linking libxcb-1.15-h0b41bf4_0
+#8 19.66 Linking libzlib-1.2.13-h4ab18f5_6
+#8 19.66 Linking perl-5.44.0-1_h7cc23a3_perl5
+#8 19.81 Linking libopenblas-0.3.34-pthreads_hf13c14d_2
+#8 19.81 Linking icu-73.2-h59595ed_0
+#8 19.82 Linking pbzip2-1.1.13-h1fcc475_2
+#8 19.82 Linking krb5-1.21.3-h659f571_0
+#8 19.84 Linking xz-5.8.3-ha02ee65_1
+#8 19.84 Linking xorg-libx11-1.8.9-h8ee46fc_0
+#8 19.85 Linking pcre2-10.43-hcad00b1_0
+#8 19.86 Linking libnghttp2-1.58.0-h47da74e_1
+#8 19.87 Linking libsqlite-3.46.0-hde9e2c9_0
+#8 19.87 Linking tk-8.6.13-noxft_h4845f30_101
+#8 19.90 Linking zstd-1.5.6-ha6fb4c9_0
+#8 19.90 Linking libssh2-1.11.0-h0841786_0
+#8 19.91 Linking libpng-1.6.43-h2797004_0
+#8 19.91 Linking zlib-1.2.13-h4ab18f5_6
+#8 19.92 Linking libblas-3.11.0-12_h4a7cf45_openblas
+#8 19.96 Linking libcups-2.3.3-h4637d8d_4
+#8 19.97 Linking xorg-libxt-1.3.0-hd590300_1
+#8 19.97 Linking xorg-libxext-1.3.4-h0b41bf4_2
+#8 19.97 Linking xorg-libxfixes-5.0.3-h7f98852_1004
+#8 19.97 Linking xorg-libxrender-0.9.11-hd590300_0
+#8 19.97 Linking libglib-2.80.2-hf974151_0
+#8 19.99 Linking python-3.8.19-hd12c33a_0_cpython
+#8 20.14 Linking libtiff-4.6.0-h1dd3fc0_3
+#8 20.14 Linking libcurl-8.8.0-hca28451_1
+#8 20.14 Linking freetype-2.12.1-h267a509_2
+#8 20.15 Linking libcblas-3.11.0-12_h0358290_openblas
+#8 20.19 Linking xorg-libxi-1.7.10-h4bc722e_1
+#8 20.19 Linking lcms2-2.16-hb7c19ff_0
+#8 20.19 Linking fontconfig-2.14.2-h14ed4e7_0
+#8 20.20 Linking gsl-2.7-he838d99_0
+#8 20.26 Linking xorg-libxtst-1.2.5-h4bc722e_0
+#8 20.26 Linking cairo-1.18.0-h3faef2a_0
+#8 20.27 Linking harfbuzz-9.0.0-hfac3d4d_0
+#8 20.27 Linking openjdk-17.0.11-h24d6bf4_0
+#8 20.59 Linking bwa-0.7.17-he4a0461_11
+#8 20.59 Linking htslib-1.18-h81da01d_0
+#8 20.60 Linking samtools-1.18-h50ea8bc_1
+#8 20.60 Linking bcftools-1.18-h8b25389_0
+#8 20.61 Linking bbmap-38.95-h5c4e2a8_1
+#8 20.88 Linking wheel-0.45.1-pyhd8ed1ab_0
+#8 20.89 Linking setuptools-75.3.0-pyhd8ed1ab_0
+#8 20.93 Linking pip-24.3.1-pyh8b19718_0
+#8 20.96 Linking fastqc-0.11.9-hdfd78af_1
+#8 21.08 
+#8 21.08 Transaction finished
+#8 21.08 
+#8 21.08 
+#8 21.08 To activate this environment, use:
+#8 21.08 
+#8 21.08     micromamba activate /opt/vacs
+#8 21.08 
+#8 21.08 Or to execute a single command in this environment, use:
+#8 21.08 
+#8 21.08     micromamba run -p /opt/vacs mycommand
+#8 21.08 
+#8 21.10 Collect information..
+#8 21.10 Cleaning index cache..
+#8 21.11 Cleaning lock files..
+#8 21.11   Package file                                           Size
+#8 21.11 ───────────────────────────────────────────────────────────────
+#8 21.11   /opt/micromamba/pkgs
+#8 21.11 ───────────────────────────────────────────────────────────────
+#8 21.11 
+#8 21.11   _openmp_mutex-4.5-20_gnu.conda                         29kB
+#8 21.11   alsa-lib-1.2.11-hd590300_1.conda                      555kB
+#8 21.11   bbmap-38.95-h5c4e2a8_1.tar.bz2                          9MB
+#8 21.11   bcftools-1.18-h8b25389_0.tar.bz2                      961kB
+#8 21.11   bwa-0.7.17-he4a0461_11.tar.bz2                        196kB
+#8 21.11   bzip2-1.0.8-hda65f42_10.conda                         258kB
+#8 21.11   c-ares-1.34.9-hebe6cf0_0.conda                        234kB
+#8 21.11   ca-certificates-2026.11.20-hbd8a1cb_0.conda           124kB
+#8 21.11   cairo-1.18.0-h3faef2a_0.conda                         982kB
+#8 21.11   expat-2.11.0-hd2095e1_0.conda                         163kB
+#8 21.11   fastqc-0.11.9-hdfd78af_1.tar.bz2                       10MB
+#8 21.11   font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2     397kB
+#8 21.11   font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2          97kB
+#8 21.11   font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2     701kB
+#8 21.11   font-ttf-ubuntu-0.83-h77eed37_4.conda                   2MB
+#8 21.11   fontconfig-2.14.2-h14ed4e7_0.conda                    272kB
+#8 21.11   fonts-conda-ecosystem-1-0.tar.bz2                       4kB
+#8 21.11   fonts-conda-forge-1-hc364b38_1.conda                    4kB
+#8 21.11   freetype-2.12.1-h267a509_2.conda                      635kB
+#8 21.11   giflib-5.2.2-ha257d8a_1.conda                          77kB
+#8 21.11   graphite2-1.3.15-h54a6638_1.conda                     103kB
+#8 21.11   gsl-2.7-he838d99_0.tar.bz2                              3MB
+#8 21.11   harfbuzz-9.0.0-hfac3d4d_0.conda                         2MB
+#8 21.11   htslib-1.18-h81da01d_0.tar.bz2                          3MB
+#8 21.11   icu-73.2-h59595ed_0.conda                              12MB
+#8 21.11   keyutils-1.6.3-h7cc23a3_1.conda                       135kB
+#8 21.11   krb5-1.21.3-h659f571_0.conda                            1MB
+#8 21.11   lcms2-2.16-hb7c19ff_0.conda                           245kB
+#8 21.11   ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda    745kB
+#8 21.11   lerc-4.3.0-he78707d_0.conda                           270kB
+#8 21.11   libblas-3.11.0-12_h4a7cf45_openblas.conda              18kB
+#8 21.11   libcblas-3.11.0-12_h0358290_openblas.conda             18kB
+#8 21.11   libcups-2.3.3-h4637d8d_4.conda                          5MB
+#8 21.11   libcurl-8.8.0-hca28451_1.conda                        410kB
+#8 21.11   libdeflate-1.25-hd45a770_1.conda                       74kB
+#8 21.11   libedit-3.1.20260512-pl5321h373387f_0.conda           136kB
+#8 21.11   libev-4.33-h280c20c_3.conda                            43kB
+#8 21.11   libexpat-2.11.0-hd2095e1_0.conda                       84kB
+#8 21.11   libffi-3.7.0-h81df57d_1.conda                          68kB
+#8 21.11   libgcc-16.2.0-ha9f2e26_7.conda                          1MB
+#8 21.11   libgcc-ng-16.2.0-h69a702a_7.conda                      29kB
+#8 21.11   libgfortran-16.2.0-h69a702a_7.conda                    29kB
+#8 21.11   libgfortran5-16.2.0-h6b99dfc_7.conda                    3MB
+#8 21.11   libglib-2.80.2-hf974151_0.conda                         4MB
+#8 21.11   libgomp-16.2.0-he0feb66_7.conda                       641kB
+#8 21.11   libiconv-1.18-h0cb94f2_3.conda                        789kB
+#8 21.11   libjpeg-turbo-3.2.1-h7cc23a3_0.conda                  654kB
+#8 21.11   liblzma-5.8.3-hb03c661_1.conda                        113kB
+#8 21.11   liblzma-devel-5.8.3-hb03c661_1.conda                  492kB
+#8 21.11   libnghttp2-1.58.0-h47da74e_1.conda                    632kB
+#8 21.11   libnsl-2.0.1-hb9d3cd8_1.conda                          34kB
+#8 21.11   libopenblas-0.3.34-pthreads_hf13c14d_2.conda            7MB
+#8 21.11   libpng-1.6.43-h2797004_0.conda                        288kB
+#8 21.11   libsqlite-3.46.0-hde9e2c9_0.conda                     865kB
+#8 21.11   libssh2-1.11.0-h0841786_0.conda                       271kB
+#8 21.11   libstdcxx-16.2.0-h934c35e_7.conda                       7MB
+#8 21.11   libstdcxx-ng-16.2.0-hdf11a46_7.conda                   29kB
+#8 21.11   libtiff-4.6.0-h1dd3fc0_3.conda                        283kB
+#8 21.11   libuuid-2.42.4-hcfc3c73_1.conda                        36kB
+#8 21.11   libwebp-base-1.6.0-hd42ef1d_1.conda                   428kB
+#8 21.11   libxcb-1.15-h0b41bf4_0.conda                          384kB
+#8 21.11   libxcrypt-4.4.38-h280c20c_0.conda                     102kB
+#8 21.11   libzlib-1.2.13-h4ab18f5_6.conda                        62kB
+#8 21.11   ncurses-6.6-hdb14827_1.conda                          911kB
+#8 21.11   openjdk-17.0.11-h24d6bf4_0.conda                      170MB
+#8 21.11   openssl-3.6.5-h781a0a9_0.conda                          3MB
+#8 21.11   pbzip2-1.1.13-h1fcc475_2.conda                         42kB
+#8 21.11   pcre2-10.43-hcad00b1_0.conda                          951kB
+#8 21.11   perl-5.44.0-1_h7cc23a3_perl5.conda                     11MB
+#8 21.11   pip-24.3.1-pyh8b19718_0.conda                           1MB
+#8 21.11   pixman-0.46.4-h54a6638_3.conda                        377kB
+#8 21.11   pthread-stubs-0.4-h7cc23a3_1004.conda                  10kB
+#8 21.11   python-3.8.19-hd12c33a_0_cpython.conda                 22MB
+#8 21.11   readline-8.3-hd6e31c0_1.conda                         349kB
+#8 21.11   samtools-1.18-h50ea8bc_1.tar.bz2                      466kB
+#8 21.11   setuptools-75.3.0-pyhd8ed1ab_0.conda                  780kB
+#8 21.11   star-2.7.10a-h9ee0642_0.tar.bz2                         5MB
+#8 21.11   tk-8.6.13-noxft_h4845f30_101.conda                      3MB
+#8 21.11   wheel-0.45.1-pyhd8ed1ab_0.conda                        63kB
+#8 21.11   xorg-fixesproto-5.0-hb9d3cd8_1003.conda                11kB
+#8 21.11   xorg-inputproto-2.3.2-h7cc23a3_1004.conda              24kB
+#8 21.11   xorg-kbproto-1.0.7-hb9d3cd8_1003.conda                 30kB
+#8 21.11   xorg-libice-1.1.2-h280c20c_0.conda                     63kB
+#8 21.11   xorg-libsm-1.2.6-h0d788c3_1.conda                      31kB
+#8 21.11   xorg-libx11-1.8.9-h8ee46fc_0.conda                    828kB
+#8 21.11   xorg-libxau-1.0.12-h7cc23a3_2.conda                    19kB
+#8 21.11   xorg-libxdmcp-1.1.5-h7cc23a3_2.conda                   23kB
+#8 21.11   xorg-libxext-1.3.4-h0b41bf4_2.conda                    50kB
+#8 21.11   xorg-libxfixes-5.0.3-h7f98852_1004.tar.bz2             18kB
+#8 21.11   xorg-libxi-1.7.10-h4bc722e_1.conda                     47kB
+#8 21.11   xorg-libxrender-0.9.11-hd590300_0.conda                38kB
+#8 21.11   xorg-libxt-1.3.0-hd590300_1.conda                     379kB
+#8 21.11   xorg-libxtst-1.2.5-h4bc722e_0.conda                    33kB
+#8 21.11   xorg-recordproto-1.14.2-hb9d3cd8_1003.conda            10kB
+#8 21.11   xorg-renderproto-0.11.1-hb9d3cd8_1003.conda            12kB
+#8 21.11   xorg-xextproto-7.3.0-hb9d3cd8_1004.conda               31kB
+#8 21.11   xorg-xproto-7.0.31-h7cc23a3_1009.conda                 76kB
+#8 21.11   xz-5.8.3-ha02ee65_1.conda                              24kB
+#8 21.11   xz-gpl-tools-5.8.3-ha02ee65_1.conda                    40kB
+#8 21.11   xz-tools-5.8.3-hb03c661_1.conda                        96kB
+#8 21.11   zlib-1.2.13-h4ab18f5_6.conda                           93kB
+#8 21.11   zstd-1.5.6-ha6fb4c9_0.conda                           555kB
+#8 21.11 
+#8 21.11   /root/.mamba/pkgs
+#8 21.11 ───────────────────────────────────────────────────────────────
+#8 21.11 
+#8 21.11 
+#8 21.11   
+#8 21.11 ───────────────────────────────────────────────────────────────
+#8 21.11 
+#8 21.11   Total size:                                           305MB
+#8 21.11 Cleaning tarballs..
+#8 21.37   Package folder                                   Size
+#8 21.37 ─────────────────────────────────────────────────────────
+#8 21.37   /opt/micromamba/pkgs
+#8 21.37 ─────────────────────────────────────────────────────────
+#8 21.37 
+#8 21.37   _openmp_mutex-4.5-20_gnu                        115kB
+#8 21.37   alsa-lib-1.2.11-hd590300_1                        2MB
+#8 21.37   bbmap-38.95-h5c4e2a8_1                           30MB
+#8 21.37   bcftools-1.18-h8b25389_0                          3MB
+#8 21.37   bwa-0.7.17-he4a0461_11                          433kB
+#8 21.37   bzip2-1.0.8-hda65f42_10                           2MB
+#8 21.37   c-ares-1.34.9-hebe6cf0_0                        828kB
+#8 21.37   ca-certificates-2026.11.20-hbd8a1cb_0           242kB
+#8 21.37   cairo-1.18.0-h3faef2a_0                           5MB
+#8 21.37   expat-2.11.0-hd2095e1_0                         659kB
+#8 21.37   fastqc-0.11.9-hdfd78af_1                         11MB
+#8 21.37   font-ttf-dejavu-sans-mono-2.37-hab24e00_0       774kB
+#8 21.37   font-ttf-inconsolata-3.000-h77eed37_0           231kB
+#8 21.37   font-ttf-source-code-pro-2.038-h77eed37_0         2MB
+#8 21.37   font-ttf-ubuntu-0.83-h77eed37_4                   4MB
+#8 21.37   fontconfig-2.14.2-h14ed4e7_0                      1MB
+#8 21.37   fonts-conda-ecosystem-1-0                         9kB
+#8 21.37   fonts-conda-forge-1-hc364b38_1                   13kB
+#8 21.37   freetype-2.12.1-h267a509_2                        3MB
+#8 21.37   giflib-5.2.2-ha257d8a_1                         309kB
+#8 21.37   graphite2-1.3.15-h54a6638_1                     284kB
+#8 21.37   gsl-2.7-he838d99_0                               15MB
+#8 21.37   harfbuzz-9.0.0-hfac3d4d_0                        11MB
+#8 21.37   htslib-1.18-h81da01d_0                            7MB
+#8 21.37   icu-73.2-h59595ed_0                              46MB
+#8 21.37   keyutils-1.6.3-h7cc23a3_1                       507kB
+#8 21.37   krb5-1.21.3-h659f571_0                            6MB
+#8 21.37   lcms2-2.16-hb7c19ff_0                           832kB
+#8 21.37   ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3      3MB
+#8 21.37   lerc-4.3.0-he78707d_0                           927kB
+#8 21.37   libblas-3.11.0-12_h4a7cf45_openblas              73kB
+#8 21.37   libcblas-3.11.0-12_h0358290_openblas             72kB
+#8 21.37   libcups-2.3.3-h4637d8d_4                          9MB
+#8 21.37   libcurl-8.8.0-hca28451_1                          1MB
+#8 21.37   libdeflate-1.25-hd45a770_1                      211kB
+#8 21.37   libedit-3.1.20260512-pl5321h373387f_0           389kB
+#8 21.37   libev-4.33-h280c20c_3                           151kB
+#8 21.37   libexpat-2.11.0-hd2095e1_0                      235kB
+#8 21.37   libffi-3.7.0-h81df57d_1                         271kB
+#8 21.37   libgcc-16.2.0-ha9f2e26_7                          4MB
+#8 21.37   libgcc-ng-16.2.0-h69a702a_7                     118kB
+#8 21.37   libgfortran-16.2.0-h69a702a_7                   118kB
+#8 21.37   libgfortran5-16.2.0-h6b99dfc_7                   12MB
+#8 21.37   libglib-2.80.2-hf974151_0                        27MB
+#8 21.37   libgomp-16.2.0-he0feb66_7                         2MB
+#8 21.37   libiconv-1.18-h0cb94f2_3                          3MB
+#8 21.37   libjpeg-turbo-3.2.1-h7cc23a3_0                    4MB
+#8 21.37   liblzma-5.8.3-hb03c661_1                        491kB
+#8 21.37   liblzma-devel-5.8.3-hb03c661_1                    2MB
+#8 21.37   libnghttp2-1.58.0-h47da74e_1                      2MB
+#8 21.37   libnsl-2.0.1-hb9d3cd8_1                         115kB
+#8 21.37   libopenblas-0.3.34-pthreads_hf13c14d_2           42MB
+#8 21.37   libpng-1.6.43-h2797004_0                          1MB
+#8 21.37   libsqlite-3.46.0-hde9e2c9_0                       2MB
+#8 21.37   libssh2-1.11.0-h0841786_0                       986kB
+#8 21.37   libstdcxx-16.2.0-h934c35e_7                      24MB
+#8 21.37   libstdcxx-ng-16.2.0-hdf11a46_7                  119kB
+#8 21.37   libtiff-4.6.0-h1dd3fc0_3                        947kB
+#8 21.37   libuuid-2.42.4-hcfc3c73_1                       119kB
+#8 21.37   libwebp-base-1.6.0-hd42ef1d_1                     2MB
+#8 21.37   libxcb-1.15-h0b41bf4_0                            4MB
+#8 21.37   libxcrypt-4.4.38-h280c20c_0                     299kB
+#8 21.37   libzlib-1.2.13-h4ab18f5_6                       137kB
+#8 21.37   ncurses-6.6-hdb14827_1                            6MB
+#8 21.37   openjdk-17.0.11-h24d6bf4_0                      332MB
+#8 21.37   openssl-3.6.5-h781a0a9_0                         12MB
+#8 21.37   pbzip2-1.1.13-h1fcc475_2                        116kB
+#8 21.37   pcre2-10.43-hcad00b1_0                            7MB
+#8 21.37   perl-5.44.0-1_h7cc23a3_perl5                     60MB
+#8 21.37   pip-24.3.1-pyh8b19718_0                           6MB
+#8 21.37   pixman-0.46.4-h54a6638_3                        979kB
+#8 21.37   pthread-stubs-0.4-h7cc23a3_1004                  23kB
+#8 21.37   python-3.8.19-hd12c33a_0_cpython                 70MB
+#8 21.37   readline-8.3-hd6e31c0_1                           2MB
+#8 21.37   samtools-1.18-h50ea8bc_1                          1MB
+#8 21.37   setuptools-75.3.0-pyhd8ed1ab_0                    4MB
+#8 21.37   star-2.7.10a-h9ee0642_0                          14MB
+#8 21.37   tk-8.6.13-noxft_h4845f30_101                     11MB
+#8 21.37   wheel-0.45.1-pyhd8ed1ab_0                       249kB
+#8 21.37   xorg-fixesproto-5.0-hb9d3cd8_1003                40kB
+#8 21.37   xorg-inputproto-2.3.2-h7cc23a3_1004             126kB
+#8 21.37   xorg-kbproto-1.0.7-hb9d3cd8_1003                143kB
+#8 21.37   xorg-libice-1.1.2-h280c20c_0                    200kB
+#8 21.37   xorg-libsm-1.2.6-h0d788c3_1                     110kB
+#8 21.37   xorg-libx11-1.8.9-h8ee46fc_0                      3MB
+#8 21.37   xorg-libxau-1.0.12-h7cc23a3_2                    53kB
+#8 21.37   xorg-libxdmcp-1.1.5-h7cc23a3_2                   68kB
+#8 21.37   xorg-libxext-1.3.4-h0b41bf4_2                   185kB
+#8 21.37   xorg-libxfixes-5.0.3-h7f98852_1004               62kB
+#8 21.37   xorg-libxi-1.7.10-h4bc722e_1                    162kB
+#8 21.37   xorg-libxrender-0.9.11-hd590300_0               127kB
+#8 21.37   xorg-libxt-1.3.0-hd590300_1                       2MB
+#8 21.37   xorg-libxtst-1.2.5-h4bc722e_0                   141kB
+#8 21.37   xorg-recordproto-1.14.2-hb9d3cd8_1003            29kB
+#8 21.37   xorg-renderproto-0.11.1-hb9d3cd8_1003            41kB
+#8 21.37   xorg-xextproto-7.3.0-hb9d3cd8_1004              183kB
+#8 21.37   xorg-xproto-7.0.31-h7cc23a3_1009                422kB
+#8 21.37   xz-5.8.3-ha02ee65_1                              91kB
+#8 21.37   xz-gpl-tools-5.8.3-ha02ee65_1                   144kB
+#8 21.37   xz-tools-5.8.3-hb03c661_1                       347kB
+#8 21.37   zlib-1.2.13-h4ab18f5_6                          297kB
+#8 21.37   zstd-1.5.6-ha6fb4c9_0                             2MB
+#8 21.37 
+#8 21.37   /root/.mamba/pkgs
+#8 21.37 ─────────────────────────────────────────────────────────
+#8 21.37 
+#8 21.37 
+#8 21.37   
+#8 21.37 ─────────────────────────────────────────────────────────
+#8 21.37 
+#8 21.37   Total size:                                     840MB
+#8 21.37 Cleaning packages..
+#8 21.37 warning  libmamba This does not check for packages installed using
+#8 21.37     symlinks back to the package cache.
+#8 DONE 22.4s
+
+#9 [ 5/14] RUN micromamba create -y -p /opt/samtools     -c conda-forge -c bioconda --strict-channel-priority     samtools=1.13 &&     micromamba clean -a -y
+#9 0.241 Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+#9 0.330 Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (0.1 sec)
+#9 0.330 Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+#9 0.445 Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.1 sec)
+#9 0.445 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 0.445 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.0 sec)
+#9 3.118 Using Flat Repodata for conda-forge/linux-64                                                    ✔ Starting
+#9 10.57 Using Flat Repodata for conda-forge/linux-64                                              ✔ Done (7.5 sec)
+#9 10.58 Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+#9 10.58 Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+#9 10.58 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 10.58 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.0 sec)
+#9 11.91 Using Flat Repodata for conda-forge/noarch                                                      ✔ Starting
+#9 14.96 Using Flat Repodata for conda-forge/noarch                                                ✔ Done (3.1 sec)
+#9 14.96 Fetch Shard Index for bioconda/linux-64                                                         ⧖ Starting
+#9 15.03 Fetch Shard Index for bioconda/linux-64                                                   ✔ Done (0.1 sec)
+#9 15.03 Fetch Shard Index for bioconda/noarch                                                           ⧖ Starting
+#9 15.11 Fetch Shard Index for bioconda/noarch                                                     ✔ Done (0.1 sec)
+#9 15.11 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 15.23 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.1 sec)
+#9 15.24 Using Cached Shard Index for bioconda/noarch                                                        ✔ Done
+#9 15.24 Using Cached Shard Index for bioconda/linux-64                                                      ✔ Done
+#9 15.24 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 15.25 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.0 sec)
+#9 15.56 Using Flat Repodata for bioconda/noarch                                                         ✔ Starting
+#9 16.18 Using Flat Repodata for bioconda/noarch                                                   ✔ Done (0.6 sec)
+#9 16.19 Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+#9 16.19 Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+#9 16.19 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 17.54 Fetching and Parsing Packages' Shards                                                     ✔ Done (1.3 sec)
+#9 17.66 Using Cached Shard Index for bioconda/linux-64                                                      ✔ Done
+#9 17.67 Using Cached Shard Index for bioconda/noarch                                                        ✔ Done
+#9 17.67 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 17.72 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.1 sec)
+#9 17.73 Using Cached Shard Index for bioconda/noarch                                                        ✔ Done
+#9 17.73 Using Cached Shard Index for bioconda/linux-64                                                      ✔ Done
+#9 17.73 Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+#9 17.73 Fetching and Parsing Packages' Shards                                                     ✔ Done (0.0 sec)
+#9 17.73 Using Flat Repodata for bioconda/noarch                                                         ✔ Starting
+#9 18.37 Using Flat Repodata for bioconda/noarch                                                   ✔ Done (0.6 sec)
+#9 18.37 Parsing Packages' Records                                                                ✔ Done (15.2 sec)
+#9 18.39 
+#9 18.39 Resolving Environment                                                                           ⧖ Starting
+#9 18.59 Resolving Environment                                                                     ✔ Done (0.2 sec)
+#9 18.62 
+#9 18.62 Transaction
+#9 18.62 
+#9 18.62   Prefix: /opt/samtools
+#9 18.62 
+#9 18.62   Updating specs:
+#9 18.62 
+#9 18.62    - samtools=1.13
+#9 18.62 
+#9 18.62 
+#9 18.63   Package                 Version  Build        Channel          Size
+#9 18.63 ───────────────────────────────────────────────────────────────────────
+#9 18.63   Install:
+#9 18.63 ───────────────────────────────────────────────────────────────────────
+#9 18.63 
+#9 18.63   + _openmp_mutex             4.5  20_gnu       conda-forge      29kB
+#9 18.63   + bzip2                   1.0.8  hda65f42_10  conda-forge     258kB
+#9 18.63   + c-ares                 1.34.9  hebe6cf0_0   conda-forge     234kB
+#9 18.63   + ca-certificates    2026.11.20  hbd8a1cb_0   conda-forge     124kB
+#9 18.63   + htslib                   1.21  h5efdd21_0   bioconda          3MB
+#9 18.63   + keyutils                1.6.3  h7cc23a3_1   conda-forge     135kB
+#9 18.63   + krb5                   1.21.3  h659f571_0   conda-forge       1MB
+#9 18.63   + libcurl                 8.8.0  hca28451_1   conda-forge     410kB
+#9 18.63   + libdeflate               1.26  h351257e_0   conda-forge      74kB
+#9 18.63   + libedit          3.1.20191231  he28a2e2_2   conda-forge     124kB
+#9 18.63   + libev                    4.33  h280c20c_3   conda-forge      43kB
+#9 18.63   + libgcc                 16.2.0  ha9f2e26_7   conda-forge       1MB
+#9 18.63   + libgcc-ng              16.2.0  h69a702a_7   conda-forge      29kB
+#9 18.63   + libgomp                16.2.0  he0feb66_7   conda-forge     641kB
+#9 18.63   + liblzma                 5.8.3  hb03c661_1   conda-forge     113kB
+#9 18.63   + liblzma-devel           5.8.3  hb03c661_1   conda-forge     492kB
+#9 18.63   + libnghttp2             1.58.0  h47da74e_1   conda-forge     632kB
+#9 18.63   + libssh2                1.11.0  h0841786_0   conda-forge     271kB
+#9 18.63   + libstdcxx              16.2.0  h934c35e_7   conda-forge       7MB
+#9 18.63   + libstdcxx-ng           16.2.0  hdf11a46_7   conda-forge      29kB
+#9 18.63   + libzlib                1.2.13  h4ab18f5_6   conda-forge      62kB
+#9 18.63   + ncurses                   6.2  h58526e2_4   conda-forge       1MB
+#9 18.63   + openssl                 3.6.5  h781a0a9_0   conda-forge       3MB
+#9 18.63   + samtools                 1.13  h8c37831_0   bioconda        407kB
+#9 18.63   + xz                      5.8.3  ha02ee65_1   conda-forge      24kB
+#9 18.63   + xz-gpl-tools            5.8.3  ha02ee65_1   conda-forge      40kB
+#9 18.63   + xz-tools                5.8.3  hb03c661_1   conda-forge      96kB
+#9 18.63   + zlib                   1.2.13  h4ab18f5_6   conda-forge      93kB
+#9 18.63   + zstd                    1.5.6  ha6fb4c9_0   conda-forge     555kB
+#9 18.63 
+#9 18.63   Summary:
+#9 18.63 
+#9 18.63   Install: 29 packages
+#9 18.63 
+#9 18.63   Total download: 21MB
+#9 18.63 
+#9 18.63 ───────────────────────────────────────────────────────────────────────
+#9 18.63 
+#9 18.63 
+#9 18.63 warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+#9 18.64 
+#9 18.64 Transaction starting
+#9 19.72 Linking ca-certificates-2026.11.20-hbd8a1cb_0
+#9 19.72 Linking libgomp-16.2.0-he0feb66_7
+#9 19.72 Linking _openmp_mutex-4.5-20_gnu
+#9 19.72 Linking libgcc-16.2.0-ha9f2e26_7
+#9 19.73 Linking libev-4.33-h280c20c_3
+#9 19.73 Linking c-ares-1.34.9-hebe6cf0_0
+#9 19.74 Linking keyutils-1.6.3-h7cc23a3_1
+#9 19.74 Linking libstdcxx-16.2.0-h934c35e_7
+#9 19.74 Linking liblzma-5.8.3-hb03c661_1
+#9 19.74 Linking openssl-3.6.5-h781a0a9_0
+#9 19.76 Linking libdeflate-1.26-h351257e_0
+#9 19.77 Linking bzip2-1.0.8-hda65f42_10
+#9 19.77 Linking libgcc-ng-16.2.0-h69a702a_7
+#9 19.77 Linking libstdcxx-ng-16.2.0-hdf11a46_7
+#9 19.77 Linking xz-tools-5.8.3-hb03c661_1
+#9 19.77 Linking xz-gpl-tools-5.8.3-ha02ee65_1
+#9 19.77 Linking liblzma-devel-5.8.3-hb03c661_1
+#9 19.80 Linking ncurses-6.2-h58526e2_4
+#9 20.54 Linking libzlib-1.2.13-h4ab18f5_6
+#9 20.54 Linking xz-5.8.3-ha02ee65_1
+#9 20.54 Linking libedit-3.1.20191231-he28a2e2_2
+#9 20.54 Linking libnghttp2-1.58.0-h47da74e_1
+#9 20.54 Linking zstd-1.5.6-ha6fb4c9_0
+#9 20.55 Linking libssh2-1.11.0-h0841786_0
+#9 20.56 Linking zlib-1.2.13-h4ab18f5_6
+#9 20.56 Linking krb5-1.21.3-h659f571_0
+#9 20.57 Linking libcurl-8.8.0-hca28451_1
+#9 20.58 Linking htslib-1.21-h5efdd21_0
+#9 20.59 Linking samtools-1.13-h8c37831_0
+#9 20.59 
+#9 20.59 Transaction finished
+#9 20.59 
+#9 20.59 
+#9 20.59 To activate this environment, use:
+#9 20.59 
+#9 20.59     micromamba activate /opt/samtools
+#9 20.59 
+#9 20.59 Or to execute a single command in this environment, use:
+#9 20.59 
+#9 20.59     micromamba run -p /opt/samtools mycommand
+#9 20.59 
+#9 20.61 Collect information..
+#9 20.61 Cleaning index cache..
+#9 20.78 Cleaning lock files..
+#9 20.78   Package file                                    Size
+#9 20.78 ────────────────────────────────────────────────────────
+#9 20.78   /opt/micromamba/pkgs
+#9 20.78 ────────────────────────────────────────────────────────
+#9 20.78 
+#9 20.78   _openmp_mutex-4.5-20_gnu.conda                  29kB
+#9 20.78   bzip2-1.0.8-hda65f42_10.conda                  258kB
+#9 20.78   c-ares-1.34.9-hebe6cf0_0.conda                 234kB
+#9 20.78   ca-certificates-2026.11.20-hbd8a1cb_0.conda    124kB
+#9 20.78   htslib-1.21-h5efdd21_0.tar.bz2                   3MB
+#9 20.78   keyutils-1.6.3-h7cc23a3_1.conda                135kB
+#9 20.78   krb5-1.21.3-h659f571_0.conda                     1MB
+#9 20.78   libcurl-8.8.0-hca28451_1.conda                 410kB
+#9 20.78   libdeflate-1.26-h351257e_0.conda                74kB
+#9 20.78   libedit-3.1.20191231-he28a2e2_2.tar.bz2        124kB
+#9 20.78   libev-4.33-h280c20c_3.conda                     43kB
+#9 20.78   libgcc-16.2.0-ha9f2e26_7.conda                   1MB
+#9 20.78   libgcc-ng-16.2.0-h69a702a_7.conda               29kB
+#9 20.78   libgomp-16.2.0-he0feb66_7.conda                641kB
+#9 20.78   liblzma-5.8.3-hb03c661_1.conda                 113kB
+#9 20.78   liblzma-devel-5.8.3-hb03c661_1.conda           492kB
+#9 20.78   libnghttp2-1.58.0-h47da74e_1.conda             632kB
+#9 20.78   libssh2-1.11.0-h0841786_0.conda                271kB
+#9 20.78   libstdcxx-16.2.0-h934c35e_7.conda                7MB
+#9 20.78   libstdcxx-ng-16.2.0-hdf11a46_7.conda            29kB
+#9 20.78   libzlib-1.2.13-h4ab18f5_6.conda                 62kB
+#9 20.78   ncurses-6.2-h58526e2_4.tar.bz2                   1MB
+#9 20.78   openssl-3.6.5-h781a0a9_0.conda                   3MB
+#9 20.78   samtools-1.13-h8c37831_0.tar.bz2               407kB
+#9 20.78   xz-5.8.3-ha02ee65_1.conda                       24kB
+#9 20.78   xz-gpl-tools-5.8.3-ha02ee65_1.conda             40kB
+#9 20.78   xz-tools-5.8.3-hb03c661_1.conda                 96kB
+#9 20.78   zlib-1.2.13-h4ab18f5_6.conda                    93kB
+#9 20.78   zstd-1.5.6-ha6fb4c9_0.conda                    555kB
+#9 20.78 
+#9 20.78   /root/.mamba/pkgs
+#9 20.78 ────────────────────────────────────────────────────────
+#9 20.78 
+#9 20.78 
+#9 20.78   
+#9 20.78 ────────────────────────────────────────────────────────
+#9 20.78 
+#9 20.78   Total size:                                     21MB
+#9 20.78 Cleaning tarballs..
+#9 20.83 warning  libmamba This does not check for packages installed using
+#9 20.83     symlinks back to the package cache.
+#9 20.83   Package folder                            Size
+#9 20.83 ──────────────────────────────────────────────────
+#9 20.83   /opt/micromamba/pkgs
+#9 20.83 ──────────────────────────────────────────────────
+#9 20.83 
+#9 20.83   _openmp_mutex-4.5-20_gnu                 115kB
+#9 20.83   bzip2-1.0.8-hda65f42_10                    2MB
+#9 20.83   c-ares-1.34.9-hebe6cf0_0                 828kB
+#9 20.83   ca-certificates-2026.11.20-hbd8a1cb_0    242kB
+#9 20.83   htslib-1.21-h5efdd21_0                     8MB
+#9 20.83   keyutils-1.6.3-h7cc23a3_1                507kB
+#9 20.83   krb5-1.21.3-h659f571_0                     6MB
+#9 20.83   libcurl-8.8.0-hca28451_1                   1MB
+#9 20.83   libdeflate-1.26-h351257e_0               212kB
+#9 20.83   libedit-3.1.20191231-he28a2e2_2          366kB
+#9 20.83   libev-4.33-h280c20c_3                    151kB
+#9 20.83   libgcc-16.2.0-ha9f2e26_7                   4MB
+#9 20.83   libgcc-ng-16.2.0-h69a702a_7              118kB
+#9 20.83   libgomp-16.2.0-he0feb66_7                  2MB
+#9 20.83   liblzma-5.8.3-hb03c661_1                 491kB
+#9 20.83   liblzma-devel-5.8.3-hb03c661_1             2MB
+#9 20.83   libnghttp2-1.58.0-h47da74e_1               2MB
+#9 20.83   libssh2-1.11.0-h0841786_0                986kB
+#9 20.83   libstdcxx-16.2.0-h934c35e_7               24MB
+#9 20.83   libstdcxx-ng-16.2.0-hdf11a46_7           119kB
+#9 20.83   libzlib-1.2.13-h4ab18f5_6                137kB
+#9 20.83   ncurses-6.2-h58526e2_4                     5MB
+#9 20.83   openssl-3.6.5-h781a0a9_0                  12MB
+#9 20.83   samtools-1.13-h8c37831_0                   1MB
+#9 20.83   xz-5.8.3-ha02ee65_1                       91kB
+#9 20.83   xz-gpl-tools-5.8.3-ha02ee65_1            144kB
+#9 20.83   xz-tools-5.8.3-hb03c661_1                347kB
+#9 20.83   zlib-1.2.13-h4ab18f5_6                   297kB
+#9 20.83   zstd-1.5.6-ha6fb4c9_0                      2MB
+#9 20.83 
+#9 20.83   /root/.mamba/pkgs
+#9 20.83 ──────────────────────────────────────────────────
+#9 20.83 
+#9 20.83 
+#9 20.83   
+#9 20.83 ──────────────────────────────────────────────────
+#9 20.83 
+#9 20.83   Total size:                               75MB
+#9 20.83 Cleaning packages..
+#9 DONE 21.0s
+
+#10 [ 6/14] RUN mkdir -p /opt/gatk /opt/picard &&     curl -fsSL https://github.com/broadinstitute/gatk/releases/download/4.4.0.0/gatk-4.4.0.0.zip -o /tmp/gatk.zip &&     unzip -q /tmp/gatk.zip -d /opt/gatk &&     rm /tmp/gatk.zip &&     curl -fsSL https://github.com/broadinstitute/picard/releases/download/3.1.0/picard.jar -o /opt/picard/picard.jar
+#10 DONE 32.2s
+
+#11 [ 7/14] RUN printf '%s\n'     '#!/bin/bash'     'export PATH="$VEP_ORIGINAL_PATH"'     'exec /opt/vep/src/ensembl-vep/vep "$@"'     > /usr/local/bin/vep-vacs &&     chmod +x /usr/local/bin/vep-vacs &&     ln -sf /usr/local/bin/vep-vacs /opt/vacs/bin/vep
+#11 DONE 0.2s
+
+#12 [ 8/14] RUN printf '%s\n'     '#!/bin/bash'     'export PATH="$VEP_ORIGINAL_PATH"'     'exec /opt/vep/src/ensembl-vep/vep "$@"'     > /usr/local/bin/vep-vacs &&     chmod +x /usr/local/bin/vep-vacs &&     ln -sf /usr/local/bin/vep-vacs /opt/vacs/bin/vep
+#12 DONE 0.3s
+
+#13 [ 9/14] WORKDIR /app
+#13 DONE 0.0s
+
+#14 [10/14] COPY requirements.txt ./
+#14 DONE 0.0s
+
+#15 [11/14] RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
+#15 0.673 Collecting numpy==1.24.4 (from -r requirements.txt (line 2))
+#15 0.710   Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+#15 0.842 Collecting pandas==2.0.3 (from -r requirements.txt (line 3))
+#15 0.850   Downloading pandas-2.0.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+#15 0.904 Collecting pysam==0.23.3 (from -r requirements.txt (line 4))
+#15 0.909   Downloading pysam-0.23.3-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+#15 0.950 Collecting cyvcf2==0.31.4 (from -r requirements.txt (line 5))
+#15 0.957   Downloading cyvcf2-0.31.4-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.5 kB)
+#15 1.014 Collecting plotly==7.1.0 (from -r requirements.txt (line 6))
+#15 1.020   Downloading plotly-7.1.0-py3-none-any.whl.metadata (8.8 kB)
+#15 1.075 Collecting tqdm==4.67.1 (from -r requirements.txt (line 7))
+#15 1.081   Downloading tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+#15 1.098 Collecting intervaltree==3.1.0 (from -r requirements.txt (line 8))
+#15 1.105   Downloading intervaltree-3.1.0.tar.gz (32 kB)
+#15 1.111   Preparing metadata (setup.py): started
+#15 1.225   Preparing metadata (setup.py): finished with status 'done'
+#15 1.241 Collecting umi-tools==1.1.6 (from -r requirements.txt (line 9))
+#15 1.247   Downloading umi_tools-1.1.6.tar.gz (121 kB)
+#15 1.270   Preparing metadata (setup.py): started
+#15 1.400   Preparing metadata (setup.py): finished with status 'done'
+#15 1.537 Collecting scipy==1.10.1 (from -r requirements.txt (line 10))
+#15 1.543   Downloading scipy-1.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (58 kB)
+#15 1.576 Collecting requests==2.32.4 (from -r requirements.txt (line 11))
+#15 1.583   Downloading requests-2.32.4-py3-none-any.whl.metadata (4.9 kB)
+#15 1.598 Collecting python-dateutil>=2.8.2 (from pandas==2.0.3->-r requirements.txt (line 3))
+#15 1.604   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+#15 1.641 Collecting pytz>=2020.1 (from pandas==2.0.3->-r requirements.txt (line 3))
+#15 1.647   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#15 1.662 Collecting tzdata>=2022.1 (from pandas==2.0.3->-r requirements.txt (line 3))
+#15 1.668   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#15 1.690 Collecting coloredlogs (from cyvcf2==0.31.4->-r requirements.txt (line 5))
+#15 1.696   Downloading coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+#15 1.714 Collecting click (from cyvcf2==0.31.4->-r requirements.txt (line 5))
+#15 1.719   Downloading click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+#15 1.774 Collecting narwhals>=1.15.1 (from plotly==7.1.0->-r requirements.txt (line 6))
+#15 1.780   Downloading narwhals-1.42.1-py3-none-any.whl.metadata (11 kB)
+#15 1.801 Collecting packaging (from plotly==7.1.0->-r requirements.txt (line 6))
+#15 1.806   Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+#15 1.824 Collecting sortedcontainers<3.0,>=2.0 (from intervaltree==3.1.0->-r requirements.txt (line 8))
+#15 1.830   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#15 1.832 Requirement already satisfied: setuptools>=1.1 in /opt/vacs/lib/python3.8/site-packages (from umi-tools==1.1.6->-r requirements.txt (line 9)) (75.3.0)
+#15 1.853 Collecting future (from umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 1.858   Downloading future-1.0.0-py3-none-any.whl.metadata (4.0 kB)
+#15 2.370 Collecting regex (from umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 2.377   Downloading regex-2024.11.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (40 kB)
+#15 2.531 Collecting matplotlib (from umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 2.537   Downloading matplotlib-3.7.5-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.7 kB)
+#15 2.545 Collecting pybktree (from umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 2.552   Downloading pybktree-1.1.tar.gz (4.5 kB)
+#15 2.555   Preparing metadata (setup.py): started
+#15 2.661   Preparing metadata (setup.py): finished with status 'done'
+#15 2.806 Collecting charset_normalizer<4,>=2 (from requests==2.32.4->-r requirements.txt (line 11))
+#15 2.813   Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#15 2.828 Collecting idna<4,>=2.5 (from requests==2.32.4->-r requirements.txt (line 11))
+#15 2.834   Downloading idna-3.15-py3-none-any.whl.metadata (7.7 kB)
+#15 2.868 Collecting urllib3<3,>=1.21.1 (from requests==2.32.4->-r requirements.txt (line 11))
+#15 2.874   Downloading urllib3-2.2.3-py3-none-any.whl.metadata (6.5 kB)
+#15 2.894 Collecting certifi>=2017.4.17 (from requests==2.32.4->-r requirements.txt (line 11))
+#15 2.900   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#15 2.913 Collecting six>=1.6 (from python-dateutil>=2.8.2->pandas==2.0.3->-r requirements.txt (line 3))
+#15 2.918   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#15 2.946 Collecting humanfriendly>=9.1 (from coloredlogs->cyvcf2==0.31.4->-r requirements.txt (line 5))
+#15 2.951   Downloading humanfriendly-10.0-py2.py3-none-any.whl.metadata (9.2 kB)
+#15 3.075 Collecting contourpy>=1.0.1 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.083   Downloading contourpy-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.9 kB)
+#15 3.093 Collecting cycler>=0.10 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.099   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#15 3.261 Collecting fonttools>=4.22.0 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.270   Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (102 kB)
+#15 3.348 Collecting kiwisolver>=1.0.1 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.354   Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl.metadata (6.3 kB)
+#15 3.611 Collecting pillow>=6.2.0 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.617   Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+#15 3.645 Collecting pyparsing>=2.3.1 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.650   Downloading pyparsing-3.1.4-py3-none-any.whl.metadata (5.1 kB)
+#15 3.681 Collecting importlib-resources>=3.2.0 (from matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.687   Downloading importlib_resources-6.4.5-py3-none-any.whl.metadata (4.0 kB)
+#15 3.716 Collecting zipp>=3.1.0 (from importlib-resources>=3.2.0->matplotlib->umi-tools==1.1.6->-r requirements.txt (line 9))
+#15 3.723   Downloading zipp-3.20.2-py3-none-any.whl.metadata (3.7 kB)
+#15 3.736 Downloading numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+#15 4.367    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 27.7 MB/s eta 0:00:00
+#15 4.376 Downloading pandas-2.0.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.4 MB)
+#15 4.814    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 28.5 MB/s eta 0:00:00
+#15 4.821 Downloading pysam-0.23.3-cp38-cp38-manylinux_2_28_x86_64.whl (23.7 MB)
+#15 5.664    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.7/23.7 MB 28.2 MB/s eta 0:00:00
+#15 5.674 Downloading cyvcf2-0.31.4-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+#15 5.914    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 28.2 MB/s eta 0:00:00
+#15 5.920 Downloading plotly-7.1.0-py3-none-any.whl (9.7 MB)
+#15 6.263    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 28.6 MB/s eta 0:00:00
+#15 6.270 Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+#15 6.280 Downloading scipy-1.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.5 MB)
+#15 7.502    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.5/34.5 MB 28.3 MB/s eta 0:00:00
+#15 7.510 Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+#15 7.517 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#15 7.527 Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+#15 7.541 Downloading idna-3.15-py3-none-any.whl (72 kB)
+#15 7.549 Downloading narwhals-1.42.1-py3-none-any.whl (359 kB)
+#15 7.568 Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#15 7.576 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#15 7.599 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#15 7.605 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#15 7.621 Downloading urllib3-2.2.3-py3-none-any.whl (126 kB)
+#15 7.632 Downloading click-8.1.8-py3-none-any.whl (98 kB)
+#15 7.640 Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+#15 7.645 Downloading future-1.0.0-py3-none-any.whl (491 kB)
+#15 7.668 Downloading matplotlib-3.7.5-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (9.2 MB)
+#15 7.990    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 28.9 MB/s eta 0:00:00
+#15 7.997 Downloading packaging-26.2-py3-none-any.whl (100 kB)
+#15 8.006 Downloading regex-2024.11.6-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (785 kB)
+#15 8.034    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 785.1/785.1 kB 42.8 MB/s eta 0:00:00
+#15 8.041 Downloading contourpy-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (301 kB)
+#15 8.057 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#15 8.063 Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.7 MB)
+#15 8.232    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 28.3 MB/s eta 0:00:00
+#15 8.238 Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+#15 8.247 Downloading importlib_resources-6.4.5-py3-none-any.whl (36 kB)
+#15 8.253 Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.2 MB)
+#15 8.295    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 35.6 MB/s eta 0:00:00
+#15 8.301 Downloading pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+#15 8.464    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 29.3 MB/s eta 0:00:00
+#15 8.471 Downloading pyparsing-3.1.4-py3-none-any.whl (104 kB)
+#15 8.480 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#15 8.486 Downloading zipp-3.20.2-py3-none-any.whl (9.2 kB)
+#15 8.626 Building wheels for collected packages: intervaltree, umi-tools, pybktree
+#15 8.626   Building wheel for intervaltree (setup.py): started
+#15 8.773   Building wheel for intervaltree (setup.py): finished with status 'done'
+#15 8.773   Created wheel for intervaltree: filename=intervaltree-3.1.0-py2.py3-none-any.whl size=26097 sha256=2188c4e8092a1fd9dabcf3d15e1d3c5ea74826d01ad4f9757a97020daa000898
+#15 8.773   Stored in directory: /tmp/pip-ephem-wheel-cache-6sf1hks8/wheels/45/23/de/5789a92962483fd33cb06674792b9697c1b3766d7c7742830e
+#15 8.778   Building wheel for umi-tools (setup.py): started
+#15 9.321   Building wheel for umi-tools (setup.py): finished with status 'done'
+#15 9.321   Created wheel for umi-tools: filename=umi_tools-1.1.6-cp38-cp38-linux_x86_64.whl size=139166 sha256=cfcd8b68b418daa5410a0ef179f96f6d1562fe4e1868a0c0ea6cdb106820d576
+#15 9.321   Stored in directory: /tmp/pip-ephem-wheel-cache-6sf1hks8/wheels/df/bc/d1/fd2f18680806cd35e5fcdd214c50beeb3d12016fa53db7b11e
+#15 9.326   Building wheel for pybktree (setup.py): started
+#15 9.458   Building wheel for pybktree (setup.py): finished with status 'done'
+#15 9.458   Created wheel for pybktree: filename=pybktree-1.1-py3-none-any.whl size=4948 sha256=dd265f7ccd965dcf47a4cd3dd1f8f175e05d4a331d24fc374db21bf75eda62d8
+#15 9.458   Stored in directory: /tmp/pip-ephem-wheel-cache-6sf1hks8/wheels/95/ca/c6/195035778b91fb56575801731fcbbaea5ae5ac8ddfdf095d9d
+#15 9.461 Successfully built intervaltree umi-tools pybktree
+#15 9.593 Installing collected packages: sortedcontainers, pytz, pybktree, zipp, urllib3, tzdata, tqdm, six, regex, pysam, pyparsing, pillow, packaging, numpy, narwhals, kiwisolver, intervaltree, idna, humanfriendly, future, fonttools, cycler, click, charset_normalizer, certifi, scipy, requests, python-dateutil, plotly, importlib-resources, contourpy, coloredlogs, pandas, matplotlib, cyvcf2, umi-tools
+#15 17.83 Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 click-8.1.8 coloredlogs-15.0.1 contourpy-1.1.1 cycler-0.12.1 cyvcf2-0.31.4 fonttools-4.57.0 future-1.0.0 humanfriendly-10.0 idna-3.15 importlib-resources-6.4.5 intervaltree-3.1.0 kiwisolver-1.4.7 matplotlib-3.7.5 narwhals-1.42.1 numpy-1.24.4 packaging-26.2 pandas-2.0.3 pillow-10.4.0 plotly-7.1.0 pybktree-1.1 pyparsing-3.1.4 pysam-0.23.3 python-dateutil-3.0.0 pytz-2026.6 regex-2024.11.6 requests-2.32.4 scipy-1.10.1 six-1.17.0 sortedcontainers-2.4.0 tqdm-4.67.1 tzdata-2026.6 umi-tools-1.1.6 urllib3-2.2.3 zipp-3.20.2
+#15 17.83 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 18.55 No broken requirements found.
+#15 DONE 18.8s
+
+#16 [12/14] COPY main.sh bulkAlignment.py exomeAlignment.py GATK.py GATK_exome.py variantAnnotation.py convertVCFtoCSV.py scoreVariants.py generateReport.py prepareCOSMIC.py ./
+#16 DONE 0.1s
+
+#17 [13/14] COPY utils/ ./utils/
+#17 DONE 0.0s
+
+#18 [14/14] RUN chmod +x main.sh utils/*.sh && mkdir -p data results &&     python -c 'import pysam, cyvcf2, scipy, requests, plotly; from utils.vcfConversion import convertAnnotatedVCFtoDF' &&     bash -n main.sh &&     samtools --version &&     vep --help > /tmp/vep_help.txt &&     command -v tabix
+#18 0.497 samtools 1.13
+#18 0.497 Using htslib 1.21
+#18 0.497 Copyright (C) 2021 Genome Research Ltd.
+#18 0.497 
+#18 0.497 Samtools compilation details:
+#18 0.497     Features:       build=configure curses=yes 
+#18 0.497     CC:             /opt/conda/conda-bld/samtools_1625833129860/_build_env/bin/x86_64-conda-linux-gnu-cc
+#18 0.497     CPPFLAGS:       -DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /opt/samtools/include
+#18 0.497     CFLAGS:         -Wall -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /opt/samtools/include -fdebug-prefix-map=/opt/conda/conda-bld/samtools_1625833129860/work=/usr/local/src/conda/samtools-1.13 -fdebug-prefix-map=/opt/samtools=/usr/local/src/conda-prefix
+#18 0.497     LDFLAGS:        -Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,-rpath,/opt/samtools/lib -Wl,-rpath-link,/opt/samtools/lib -L/opt/samtools/lib
+#18 0.497     HTSDIR:         
+#18 0.497     LIBS:           
+#18 0.497     CURSES_LIB:     -ltinfow -lncursesw
+#18 0.497 
+#18 0.497 HTSlib compilation details:
+#18 0.497     Features:       build=configure libcurl=yes S3=yes GCS=yes libdeflate=yes lzma=yes bzip2=yes plugins=yes plugin-path=/opt/samtools/libexec/htslib htscodecs=1.6.1
+#18 0.497     CC:             /opt/conda/conda-bld/htslib_1726172129301/_build_env/bin/x86_64-conda-linux-gnu-cc
+#18 0.497     CPPFLAGS:       -DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /opt/samtools/include
+#18 0.497     CFLAGS:         -Wall -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /opt/samtools/include -fdebug-prefix-map=/opt/conda/conda-bld/htslib_1726172129301/work=/usr/local/src/conda/htslib-1.21 -fdebug-prefix-map=/opt/samtools=/usr/local/src/conda-prefix -fvisibility=hidden
+#18 0.497     LDFLAGS:        -Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/opt/samtools/lib -Wl,-rpath-link,/opt/samtools/lib -L/opt/samtools/lib -fvisibility=hidden -rdynamic
+#18 0.497 
+#18 0.497 HTSlib URL scheme handlers present:
+#18 0.497     built-in:	 file, preload, data
+#18 0.497     libcurl:	 gophers, smtp, wss, smb, rtsp, tftp, pop3, smbs, imaps, pop3s, ws, ftps, ftp, gopher, imap, http, https, sftp, smtps, dict, scp, mqtt, telnet
+#18 0.497     Google Cloud Storage:	 gs+http, gs+https, gs
+#18 0.497     S3 Multipart Upload:	 s3w+https, s3w+http, s3w
+#18 0.497     Amazon S3:	 s3+https, s3, s3+http
+#18 0.497     crypt4gh-needed:	 crypt4gh
+#18 0.497     mem:	 mem
+#18 0.818 /opt/samtools/bin/tabix
+#18 DONE 0.8s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 3.4s done
+#19 writing image sha256:8f4ecc701504ef07864fb2ae4404dd11284a122a56a285bfd299da99d35967a6 done
+#19 naming to docker.io/library/vacs:local done
+#19 DONE 3.5s

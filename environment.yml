@@ -1,0 +1,9 @@
+name: vacs
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.8.19
+  - pip=24.3.1
+  - pip:
+      - -r requirements.txt

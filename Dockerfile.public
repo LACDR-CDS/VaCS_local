@@ -1,0 +1,73 @@
+# Standalone public VaCS; no dependency on the website worker.
+# Override with a verified release-115 image digest if available.
+ARG VEP_IMAGE=ensemblorg/ensembl-vep:release_115.0
+FROM ${VEP_IMAGE}
+USER root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+# Preserve the original Ensembl VEP environment
+ENV VEP_ORIGINAL_PATH="${PATH}"
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates bzip2 unzip procps && rm -rf /var/lib/apt/lists/*
+# Independent Python/tool environment; retain the base image's Perl/VEP environment.
+RUN curl -fsSL https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C /usr/local/bin --strip-components=1 bin/micromamba
+ENV MAMBA_ROOT_PREFIX=/opt/micromamba
+# Preserve the original Ensembl VEP environment
+ENV VEP_ORIGINAL_PATH="${PATH}"
+
+# Install VaCS dependencies
+RUN micromamba create -y -p /opt/vacs \
+    -c conda-forge -c bioconda --strict-channel-priority \
+    python=3.8.19 pip star=2.7.10a bwa=0.7.17 bcftools=1.18 \
+    htslib=1.18 bbmap=38.95 fastqc=0.11.9 openjdk=17 && \
+    micromamba clean -a -y
+
+# Install SAMtools 1.13 in a separate environment
+RUN micromamba create -y -p /opt/samtools \
+    -c conda-forge -c bioconda --strict-channel-priority \
+    samtools=1.13 && \
+    micromamba clean -a -y
+
+# Prioritize SAMtools 1.13
+ENV PATH=/opt/samtools/bin:/opt/vacs/bin:${PATH}
+
+# Install GATK and Picard
+RUN mkdir -p /opt/gatk /opt/picard && \
+    curl -fsSL https://github.com/broadinstitute/gatk/releases/download/4.4.0.0/gatk-4.4.0.0.zip -o /tmp/gatk.zip && \
+    unzip -q /tmp/gatk.zip -d /opt/gatk && \
+    rm /tmp/gatk.zip && \
+    curl -fsSL https://github.com/broadinstitute/picard/releases/download/3.1.0/picard.jar -o /opt/picard/picard.jar
+
+ENV PATH=/opt/gatk/gatk-4.4.0.0:${PATH}
+
+# Execute VEP using its original Perl environment
+RUN printf '%s\n' \
+    '#!/bin/bash' \
+    'export PATH="$VEP_ORIGINAL_PATH"' \
+    'exec /opt/vep/src/ensembl-vep/vep "$@"' \
+    > /usr/local/bin/vep-vacs && \
+    chmod +x /usr/local/bin/vep-vacs && \
+    ln -sf /usr/local/bin/vep-vacs /opt/vacs/bin/vep
+
+ENV PICARD=/opt/picard/picard.jar \
+    VACS_VEP_MODE=direct \
+    VEP_CACHE_DIR=/opt/vep/.vep \
+    PYTHONUNBUFFERED=1
+# Run VEP using its original Perl environment
+RUN printf '%s\n' \
+    '#!/bin/bash' \
+    'export PATH="$VEP_ORIGINAL_PATH"' \
+    'exec /opt/vep/src/ensembl-vep/vep "$@"' \
+    > /usr/local/bin/vep-vacs && \
+    chmod +x /usr/local/bin/vep-vacs && \
+    ln -sf /usr/local/bin/vep-vacs /opt/vacs/bin/vep
+WORKDIR /app
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
+COPY main.sh bulkAlignment.py exomeAlignment.py GATK.py GATK_exome.py variantAnnotation.py convertVCFtoCSV.py scoreVariants.py generateReport.py prepareCOSMIC.py ./
+COPY utils/ ./utils/
+RUN chmod +x main.sh utils/*.sh && mkdir -p data results && \
+    python -c 'import pysam, cyvcf2, scipy, requests, plotly; from utils.vcfConversion import convertAnnotatedVCFtoDF' && \
+    bash -n main.sh && \
+    samtools --version && \
+    vep --help > /tmp/vep_help.txt && \
+    command -v tabix
+ENTRYPOINT ["bash", "/app/main.sh"]

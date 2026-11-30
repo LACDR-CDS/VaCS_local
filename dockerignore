@@ -1,0 +1,8 @@
+**
+!Dockerfile.public
+!requirements.txt
+!*.py
+!main.sh
+!utils/
+!utils/**
+**/__pycache__/
