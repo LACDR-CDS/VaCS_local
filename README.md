@@ -163,7 +163,7 @@ docker run --rm \
     main.sh -i data/sample_01 -p sample_01 -d bulk -v GATK -n 8 -m 60
 ```
 
-The workflow performs preprocessing/alignment, variant calling, annotation, conversion, VaCS scoring and HTML report generation. The bind mounts preserve data and results outside the container.
+The workflow performs preprocessing/alignment, variant calling, annotation, conversion, VaCS scoring and HTML report generation. Bulk RNA-seq (GATK) additionally produces sVaCS = sum of gVaCS / number of genes with at least 10 counted fragments, using RefSeq gene bodies and HCbamout.bam. Gene-body counts and SAF annotations are temporary files and are removed after reporting. All reports contain gene_scores.csv (gene, gVaCS, number_of_variants); bulk RNA-seq GATK reports additionally contain sample_score.csv. Exome and VCF reports do not calculate sVaCS. The bind mounts preserve data and results outside the container.
 
 **Release requirement:** The public image must be rebuilt with the unified `main.sh` and a container-compatible annotation implementation that invokes VEP directly rather than launching a nested Docker container. The existing worker image may use different arguments. The command above describes the intended public release, not a verified published image.
 
@@ -174,7 +174,7 @@ Use the existing working RNA-seq Dockerfile as the starting point. Copy only pub
 Once the standalone Dockerfile is ready, build and test locally:
 
 ```bash
-docker build -t vacs:local .
+docker build -f Dockerfile.public -t vacs:local .
 docker run --rm --entrypoint bash vacs:local -c 'python --version; STAR --version; gatk --version; vep --help'
 ```
 
@@ -204,6 +204,7 @@ Versions below are those reported in the manuscript.
 |---|---|---|
 | BBTools (BBDuk) | 38.95 | Adapter, quality and length trimming; phiX removal |
 | STAR | 2.7.10a | RNA-seq alignment |
+| Subread (featureCounts) | 2.0.3 | RNA-seq gene-body counting |
 | BWA-MEM | 0.7.17-r1188 | DNA alignment |
 | SAMtools | 1.13 | BAM/FASTA processing and coverage |
 | GATK | 4.4.0.0 | Variant calling, recalibration and filtering |

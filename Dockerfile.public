@@ -17,7 +17,7 @@ ENV VEP_ORIGINAL_PATH="${PATH}"
 RUN micromamba create -y -p /opt/vacs \
     -c conda-forge -c bioconda --strict-channel-priority \
     python=3.8.19 pip star=2.7.10a bwa=0.7.17 bcftools=1.18 \
-    htslib=1.18 bbmap=38.95 fastqc=0.11.9 openjdk=17 && \
+    htslib=1.18 bbmap=38.95 fastqc=0.11.9 openjdk=17 subread=2.0.3 && \
     micromamba clean -a -y
 
 # Install SAMtools 1.13 in a separate environment
@@ -62,11 +62,12 @@ RUN printf '%s\n' \
 WORKDIR /app
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
-COPY main.sh bulkAlignment.py exomeAlignment.py GATK.py GATK_exome.py variantAnnotation.py convertVCFtoCSV.py scoreVariants.py generateReport.py prepareCOSMIC.py ./
+COPY main.sh bulkAlignment.py exomeAlignment.py GATK.py GATK_exome.py variantAnnotation.py convertVCFtoCSV.py scoreVariants.py generateReport.py countGeneBodies.py prepareCOSMIC.py ./
 COPY utils/ ./utils/
 RUN chmod +x main.sh utils/*.sh && mkdir -p data results && \
     python -c 'import pysam, cyvcf2, scipy, requests, plotly; from utils.vcfConversion import convertAnnotatedVCFtoDF' && \
     bash -n main.sh && \
+    featureCounts -v && \
     samtools --version && \
     vep --help > /tmp/vep_help.txt && \
     command -v tabix

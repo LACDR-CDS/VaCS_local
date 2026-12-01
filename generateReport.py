@@ -20,6 +20,7 @@ def main():
     p.add_argument('output',type=Path)
     p.add_argument('--sample',required=True)
     p.add_argument('--fastqc-dir',type=Path)
+    p.add_argument('--gene-counts',type=Path)
     p.add_argument('--threshold',type=float,default=.4)
     args=p.parse_args()
     generated_at = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
@@ -93,7 +94,35 @@ def main():
                 variants.append({'variant': identifier, 'score': float(row['_score'])})
             gene_records.append({'gene': gene, 'score': gene_score, 'count': len(group), 'variants': variants})
         gene_records.sort(key=lambda r: r['score'], reverse=True)
+    pd.DataFrame(
+        [{'gene': r['gene'], 'gVaCS': r['score'], 'number_of_variants': r['count']}
+         for r in gene_records],
+        columns=['gene', 'gVaCS', 'number_of_variants']
+    ).to_csv(args.output.parent / 'gene_scores.csv', index=False)
     gene_data = json.dumps(gene_records, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+    sample_card = ''
+    sample_section = ''
+    if args.gene_counts is not None:
+        counts = pd.read_csv(args.gene_counts, sep='\t', comment='#')
+        if counts.shape[1] != 7 or 'Geneid' not in counts.columns:
+            raise ValueError('Expected a single-sample featureCounts table')
+        detected = int(pd.to_numeric(counts.iloc[:, -1], errors='raise').ge(10).sum())
+        cumulative = sum(g['score'] for g in gene_records)
+        sample_score = cumulative / detected if detected else None
+        formatted = f'{sample_score:.8g}' if sample_score is not None else 'Unavailable'
+        sample_card = f'<div class="card">Sample VaCS (sVaCS)<b>{formatted}</b></div>'
+        sample_section = (
+            '<section><h2>Sample-level VaCS (sVaCS)</h2>'
+            '<p>sVaCS = Σ<sub>g</sub> gVaCS<sub>g</sub> / N<sub>genes with count ≥10</sub></p>'
+            f'<p>Detected genes (≥10 fragments): <b>{detected:,}</b> · '
+            f'Cumulative gVaCS: <b>{cumulative:.8g}</b></p>'
+            '<p class="muted">All scored variants contribute independently of explorer filters. '
+            'Gene-body counts are obtained from HCbamout.bam using featureCounts.</p>'
+            + ('<p>No genes met the detection threshold; sVaCS is undefined.</p>' if not detected else '')
+            + '</section>')
+        pd.DataFrame([{'sample': args.sample, 'detected_genes': detected,
+                       'cumulative_gVaCS': cumulative, 'sVaCS': sample_score}]).to_csv(
+            args.output.parent / 'sample_score.csv', index=False)
     full_csv=args.input.name
     if args.input.resolve().parent != args.output.resolve().parent:
         import shutil
@@ -107,11 +136,12 @@ def main():
     scoring_section = ('<section><h2>Scoring configuration</h2><p><b>' + ('Custom weights' if custom else 'Default weights') + '</b> · Maximum score: ' + f'{max_score(weights):.8g}' + '</p><p>VaCS = (pathogenicity + location × gene) × effect / maximum score</p>' + ('<p style="background:#fff4bb;padding:12px">'+html.escape(WEIGHT_WARNING)+'</p>' if custom else '') + '<details><summary>View annotation weights</summary><table><thead><tr><th>Source</th><th>Annotation</th><th>Default</th><th>Applied</th></tr></thead><tbody>'+weight_rows+'</tbody></table></details></section>')
     page='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Variant analysis — SAMPLE</title>
 <style>body{font:15px system-ui,sans-serif;color:#172033;background:#f5f7fb;margin:0}main{max-width:1300px;margin:30px auto;padding:0 24px}section{background:white;padding:22px;margin:20px 0;border:1px solid #e4e8ef;border-radius:12px}h1{margin-bottom:5px}.muted{color:#64748b}.cards{display:flex;gap:14px;flex-wrap:wrap}.card{background:white;border:1px solid #e4e8ef;border-radius:12px;padding:18px;min-width:170px}.card b{display:block;font-size:28px}.button{display:inline-block;padding:10px 14px;background:#234e85;color:white;text-decoration:none;border-radius:7px;margin:5px}input,select{padding:9px;border:1px solid #cbd5e1;border-radius:6px;margin:4px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f1f5f9;position:sticky;top:0}tr:hover{background:#f8fafc;cursor:pointer}.tablewrap{overflow:auto;max-height:650px}#detail{max-height:560px;overflow:auto;background:#f8fafc;border:1px solid #e4e8ef;border-radius:8px}#detail table{font-size:13px}#detail td:first-child{font-weight:600;width:38%;min-width:180px;color:#334155}#detail td:last-child{overflow-wrap:anywhere;white-space:pre-wrap}#detail tr:hover{cursor:default}label{display:inline-block;margin:5px}.score-mid{background:#fff4bb!important}.score-high{background:#ffdbad!important}.score-top{background:#f7c4c4!important}.gene-score{font-weight:700;text-align:center;min-width:90px}.gene-variants{min-width:320px;line-height:2.1}.variant-chip{display:inline-block;padding:1px 7px;margin:2px 5px 2px 0;border-radius:5px;border:1px solid #e2e8f0;white-space:nowrap}.gene-table td{vertical-align:top}.gene-table tr:hover{cursor:default}</style><script>PLOTLY</script></head><body><main><h1>Variant analysis report</h1><p class="muted">Sample: SAMPLE · Default minimum score: THRESHOLD · PASS variants, depth ≥10</p><p class="muted">Generated: REPORTGENERATED · CHROMCONVERSION</p>
-<div class="cards"><div class="card">Variants scored<b>TOTAL</b></div><div class="card">Score ≥0.4<b>COUNT04</b></div><div class="card">Score ≥0.5<b>COUNT05</b></div></div>
+<div class="cards"><div class="card">Variants scored<b>TOTAL</b></div><div class="card">Score ≥0.4<b>COUNT04</b></div><div class="card">Score ≥0.5<b>COUNT05</b></div>SAMPLECARD</div>
+SAMPLESECTION
 SCORINGCONFIG<section><h2>Risk distribution</h2>PLOT</section><section><h2>Downloads</h2><button id="downloadreport" class="button" type="button">Download Report (HTML)</button><a class="button" href="CSVFILE" download>All scored variants (CSV)</a><a class="button" href="prioritized_variants.csv" download>Prioritized variants (CSV)</a>QCBUTTON</section>
 <section><h2>Variant explorer</h2><p class="muted">All scored variants are available. Adjust the minimum VaCS to explore lower-scoring variants. Click a row to inspect every annotation.</p>
 <label>Gene / variant search <input id="search" placeholder="Gene, chromosome, position..."></label><label>Minimum score <input id="minscore" type="number" min="0" max="1" step="0.01" value="THRESHOLD"></label><label>Consequence <select id="consequence"><option value="">All</option></select></label><label>Location <select id="location"><option value="">All</option></select></label><label>Min depth <input id="depth" type="number" min="0" step="1" value="10"></label><label>Cancer Gene Tier <select id="cancertier"><option value="">All</option></select></label><button id="export" class="button">Export filtered rows</button><p id="counter"></p><label>Page size <select id="pagesize"><option>100</option><option>250</option><option>500</option><option>1000</option></select></label><button id="prev" type="button">Previous</button> <span id="pageinfo"></span> <button id="next" type="button">Next</button><div class="tablewrap"><table><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div><h3>Selected variant — all annotations</h3><div id="detail"><p class="muted" style="padding:12px">Select a variant.</p></div></section>
-<section><h2>Gene-level VaCS (noisy-OR)</h2><p class="muted">Gene VaCS = 1 − ∏(1 − variant VaCS²). All scored variants contribute to the gene score, independently of the variant explorer filters.</p><label>Search gene <input id="genesearch" placeholder="Gene name"></label><label>Minimum gene VaCS <input id="genemin" type="number" min="0" max="1" step="0.01" value="0"></label><label>Genes per page <select id="genepagesize"><option>50</option><option>100</option><option>250</option><option>500</option></select></label><p id="genecounter"></p><button id="geneprev" type="button">Previous</button> <span id="genepageinfo"></span> <button id="genenext" type="button">Next</button><div class="tablewrap"><table class="gene-table"><thead><tr><th>Gene</th><th>Gene VaCS</th><th>Number of variants</th><th>Variants and individual VaCS</th></tr></thead><tbody id="generows"></tbody></table></div></section>
+<section><h2>Gene-level VaCS (gVaCS; noisy-OR)</h2><p class="muted">gVaCS = 1 − ∏(1 − variant VaCS²). All scored variants contribute to the gene score, independently of the variant explorer filters.</p><label>Search gene <input id="genesearch" placeholder="Gene name"></label><label>Minimum gene VaCS <input id="genemin" type="number" min="0" max="1" step="0.01" value="0"></label><label>Genes per page <select id="genepagesize"><option>50</option><option>100</option><option>250</option><option>500</option></select></label><p id="genecounter"></p><button id="geneprev" type="button">Previous</button> <span id="genepageinfo"></span> <button id="genenext" type="button">Next</button><div class="tablewrap"><table class="gene-table"><thead><tr><th>Gene</th><th>Gene VaCS</th><th>Number of variants</th><th>Variants and individual VaCS</th></tr></thead><tbody id="generows"></tbody></table></div></section>
 </main><script>const geneData=GENEDATA;const data=DATA;const columns=COLUMNS;const labels=LABELS;const displayValue=(r,c)=>c==='AD_DP'?((r.AD??'–')+'/'+(r.DP??'–')):(r[c]??'–');const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('headers').innerHTML=columns.map(x=>'<th>'+escapeHtml(labels[x]||x)+'</th>').join('');
 for(const [id,col] of [['consequence','consequence_bucket'],['cancertier','Cosmic_GeneCensusTier'],['location','EXONorINTRON']]){const opts=[...new Set(data.map(r=>r[col]).filter(v=>v!==null&&v!==undefined&&v!==''))].sort();$(id).innerHTML+=[...opts].map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join('')}
@@ -134,7 +164,7 @@ refreshGenes();
 $('downloadreport').addEventListener('click',()=>{const blob=new Blob(['<!doctype html>\\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=REPORTFILENAME;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)});
 $('export').addEventListener('click' ,()=>{const fields=Object.keys(data[0]||{});const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv=[fields.map(quote).join(','),...filtered.map(r=>fields.map(k=>quote(r[k])).join(','))].join('\\r\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='filtered_variants.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 </script></body></html>'''
-    substitutions={'SCORINGCONFIG':scoring_section,'SAMPLE':html.escape(args.sample),'THRESHOLD':str(args.threshold),'TOTAL':f'{len(df):,}','COUNT04':f'{(values>=.4).sum():,}','COUNT05':f'{(values>=.5).sum():,}','PLOT':plot,'CSVFILE':html.escape(full_csv),'QCBUTTON':qc_button,'PLOTLY':get_plotlyjs(),'DATA':data,'COLUMNS':json.dumps(display),'LABELS':json.dumps(column_labels),'GENEDATA':gene_data,'REPORTFILENAME':json.dumps(args.output.name),'REPORTGENERATED':html.escape(generated_at),'CHROMCONVERSION':html.escape(conversion_text)}
+    substitutions={'SAMPLECARD':sample_card,'SAMPLESECTION':sample_section,'SCORINGCONFIG':scoring_section,'SAMPLE':html.escape(args.sample),'THRESHOLD':str(args.threshold),'TOTAL':f'{len(df):,}','COUNT04':f'{(values>=.4).sum():,}','COUNT05':f'{(values>=.5).sum():,}','PLOT':plot,'CSVFILE':html.escape(full_csv),'QCBUTTON':qc_button,'PLOTLY':get_plotlyjs(),'DATA':data,'COLUMNS':json.dumps(display),'LABELS':json.dumps(column_labels),'GENEDATA':gene_data,'REPORTFILENAME':json.dumps(args.output.name),'REPORTGENERATED':html.escape(generated_at),'CHROMCONVERSION':html.escape(conversion_text)}
     import re
     # Single-pass replacement prevents injected Plotly JS/HTML from being modified again.
     pattern = re.compile("|".join(re.escape(k) for k in sorted(substitutions, key=len, reverse=True)))

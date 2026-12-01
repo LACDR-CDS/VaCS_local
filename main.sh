@@ -23,7 +23,7 @@ echo "Checking inputs..."
 
 # Function to display usage message
 usage() {
-    echo "Wrong syntax. Usage: $0 -i <pathToInput> -p <projectName> -d <dataType ('bulk' or 'single-cell' or 'exome' or 'vcf')> -v '<VCmethods>' (GATK) -n <nThreads> -m <nRAM>"
+    echo "Wrong syntax. Usage: $0 -i <pathToInput> -p <projectName> -d <dataType ('bulk' or 'exome' or 'vcf')> -v '<VCmethods>' (GATK) -n <nThreads> -m <nRAM>"
 
     exit 1
 }
@@ -198,8 +198,24 @@ for folder in "${folders[@]}"; do
     mkdir -p "$reportDir"
     python convertVCFtoCSV.py "$pathToAnnotatedVariants" "$reportDir/allAnnotated.csv"
     python scoreVariants.py "$reportDir/allAnnotated.csv" "$reportDir/all_variants_scored.csv.gz"
+    report_args=()
+    count_tmp=""
+    if [[ "$dataType" == "bulk" && "$folder" == "GATK" ]]; then
+        count_tmp=$(mktemp -d)
+        trap 'rm -rf -- "$count_tmp"' EXIT
+        python countGeneBodies.py \
+            --gtf data/resources/GCA_000001405.15_GRCh38_full_analysis_set.refseq_annotation.gtf \
+            --bam "$outputDir/HCbamout.bam" \
+            --output "$count_tmp/gene_body_counts.tsv" --threads "$nThreads"
+        report_args+=(--gene-counts "$count_tmp/gene_body_counts.tsv")
+    fi
     python generateReport.py "$reportDir/all_variants_scored.csv.gz" "$reportDir/report.html" \
-        --sample "$projectName" --fastqc-dir "results/${projectName}/fastqc"
+        --sample "$projectName" --fastqc-dir "results/${projectName}/fastqc" "${report_args[@]}"
+    if [[ -n "$count_tmp" ]]; then
+        rm -rf -- "$count_tmp"
+        trap - EXIT
+    fi
+    rm -f -- "$reportDir/genes.saf" "$reportDir/gene_body_counts.tsv" "$reportDir/gene_body_counts.tsv.summary"
 done
 
 echo "Pipeline finished."
