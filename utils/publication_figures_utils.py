@@ -72,5 +72,5 @@ def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title)
 
     plt.tight_layout()
 
-    plt.savefig(f'results/plots/paper/risk_scores_{title}.svg')
+    plt.savefig(f'results/plots/{title}.svg')
     plt.show()
