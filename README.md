@@ -95,7 +95,7 @@ The script extracts the required TSV files and merges COSMIC annotations into `a
 
 ```bash
 docker run --rm -v "$PWD/data:/app/data" -w /app \
-    --entrypoint python vacs:local prepareCOSMIC.py
+    --entrypoint python ghcr.io/rafaella-buzatu/vacs_local:0.1.1 prepareCOSMIC.py
 ```
 
 The GTF dictionary is generated automatically by `variantAnnotation.py` if absent. Do not download or distribute an existing dictionary. Keep all locally licensed data and generated resources out of Git and container images.
@@ -149,7 +149,7 @@ Use a unique project name for each sample. Examples assume paired-end reads.
 Install Docker Engine and download the reference resources in Section 1. The standalone image is intended to include the RNA-seq software and Python dependencies, so a separate local Conda environment is not required.
 
 ```bash
-docker pull ghcr.io/rafaella-buzatu/vacs_local:0.1.0
+docker pull ghcr.io/rafaella-buzatu/vacs_local:0.1.1
 ```
 
 ```bash
@@ -159,7 +159,7 @@ docker run --rm \
     -v "$PWD/results:/app/results" \
     -v "$HOME/.vep:/opt/vep/.vep:ro" \
     -w /app --entrypoint bash \
-    vacs:local \
+    ghcr.io/rafaella-buzatu/vacs_local:0.1.1 \
     main.sh -i data/sample_01 -p sample_01 -d bulk -v GATK -n 8 -m 60
 ```
 
@@ -174,11 +174,11 @@ Use the existing working RNA-seq Dockerfile as the starting point. Copy only pub
 Once the standalone Dockerfile is ready, build and test locally:
 
 ```bash
-docker build -f Dockerfile.public -t vacs:local .
-docker run --rm --entrypoint bash vacs:local -c 'python --version; STAR --version; gatk --version; vep --help'
+docker build -f Dockerfile.public -t ghcr.io/rafaella-buzatu/vacs_local:0.1.1 .
+docker run --rm --entrypoint bash ghcr.io/rafaella-buzatu/vacs_local:0.1.1 -c 'python --version; STAR --version; gatk --version; vep --help'
 ```
 
-Run a complete sample using the command in Section 2, substituting `vacs:local` for the image placeholder. After successful testing, publish to GitHub Container Registry (replace `YOUR_GITHUB_OWNER` with the lowercase account or organization name):
+Run a complete sample using the command in Section 2, substituting `ghcr.io/rafaella-buzatu/vacs_local:0.1.1` for the image placeholder. After successful testing, publish to GitHub Container Registry (replace `YOUR_GITHUB_OWNER` with the lowercase account or organization name):
 
 ```bash
 export IMAGE=ghcr.io/YOUR_GITHUB_OWNER/vacs
@@ -186,7 +186,7 @@ export IMAGE=ghcr.io/YOUR_GITHUB_OWNER/vacs
 read -rs CR_PAT
 printf '%s' "$CR_PAT" | docker login ghcr.io -u YOUR_GITHUB_OWNER --password-stdin
 unset CR_PAT
-docker tag vacs:local "$IMAGE:0.1.0"
+docker tag ghcr.io/rafaella-buzatu/vacs_local:0.1.1 "$IMAGE:0.1.0"
 docker push "$IMAGE:0.1.0"
 ```
 
