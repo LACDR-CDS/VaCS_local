@@ -95,7 +95,7 @@ The script extracts the required TSV files and merges COSMIC annotations into `a
 
 ```bash
 docker run --rm -v "$PWD/data:/app/data" -w /app \
-    --entrypoint python ghcr.io/rafaella-buzatu/vacs_local:0.1.1 prepareCOSMIC.py
+    --entrypoint python ghcr.io/rafaella-buzatu/vacs_local:1.0 prepareCOSMIC.py
 ```
 
 The GTF dictionary is generated automatically by `variantAnnotation.py` if absent. Do not download or distribute an existing dictionary. Keep all locally licensed data and generated resources out of Git and container images.
@@ -149,7 +149,7 @@ Use a unique project name for each sample. Examples assume paired-end reads.
 Install Docker Engine and download the reference resources in Section 1. The standalone image is intended to include the RNA-seq software and Python dependencies, so a separate local Conda environment is not required.
 
 ```bash
-docker pull ghcr.io/rafaella-buzatu/vacs_local:0.1.1
+docker pull ghcr.io/rafaella-buzatu/vacs_local:1.0
 ```
 
 ```bash
@@ -159,38 +159,12 @@ docker run --rm \
     -v "$PWD/results:/app/results" \
     -v "$HOME/.vep:/opt/vep/.vep:ro" \
     -w /app --entrypoint bash \
-    ghcr.io/rafaella-buzatu/vacs_local:0.1.1 \
+    ghcr.io/rafaella-buzatu/vacs_local:1.0 \
     main.sh -i data/sample_01 -p sample_01 -d bulk -v GATK -n 8 -m 60
 ```
 
 The workflow performs preprocessing/alignment, variant calling, annotation, conversion, VaCS scoring and HTML report generation. Bulk RNA-seq (GATK) additionally produces sVaCS = sum of gVaCS / number of genes with at least 10 counted fragments, using RefSeq gene bodies and HCbamout.bam. Gene-body counts and SAF annotations are temporary files and are removed after reporting. All reports contain gene_scores.csv (gene, gVaCS, number_of_variants); bulk RNA-seq GATK reports additionally contain sample_score.csv. Exome and VCF reports do not calculate sVaCS. The bind mounts preserve data and results outside the container.
 
-**Release requirement:** The public image must be rebuilt with the unified `main.sh` and a container-compatible annotation implementation that invokes VEP directly rather than launching a nested Docker container. The existing worker image may use different arguments. The command above describes the intended public release, not a verified published image.
-
-### Build and publish the standalone Docker image (maintainers)
-
-Use the existing working RNA-seq Dockerfile as the starting point. Copy only public pipeline code and `requirements.txt` into the image; exclude data, results, credentials and cloud deployment code. Install the pinned external tools and VEP inside the image. The container annotation implementation must call VEP directly, not launch Docker recursively. Keep reference resources and the VEP cache as bind mounts.
-
-Once the standalone Dockerfile is ready, build and test locally:
-
-```bash
-docker build -f Dockerfile.public -t ghcr.io/rafaella-buzatu/vacs_local:0.1.1 .
-docker run --rm --entrypoint bash ghcr.io/rafaella-buzatu/vacs_local:0.1.1 -c 'python --version; STAR --version; gatk --version; vep --help'
-```
-
-Run a complete sample using the command in Section 2, substituting `ghcr.io/rafaella-buzatu/vacs_local:0.1.1` for the image placeholder. After successful testing, publish to GitHub Container Registry (replace `YOUR_GITHUB_OWNER` with the lowercase account or organization name):
-
-```bash
-export IMAGE=ghcr.io/YOUR_GITHUB_OWNER/vacs
-# Authenticate with a token authorized to publish packages.
-read -rs CR_PAT
-printf '%s' "$CR_PAT" | docker login ghcr.io -u YOUR_GITHUB_OWNER --password-stdin
-unset CR_PAT
-docker tag ghcr.io/rafaella-buzatu/vacs_local:0.1.1 "$IMAGE:0.1.0"
-docker push "$IMAGE:0.1.0"
-```
-
-Set package visibility to public if authorized, then test pulling without credentials. Record the release tag and digest. The Dockerfile and public image are not yet validated.
 
 ## 3. Local installation
 
