@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import json
 import pickle
 from pathlib import Path
 import pandas as pd
@@ -19,7 +20,22 @@ def main():
     with args.gtf_pickle.open('rb') as f: gtf=pickle.load(f)
     census=pd.read_csv(args.census,sep='\t',compression='infer')
 
-    df=convertAnnotatedVCFtoDF(args.vcf,args.annotation_json if args.annotation_json.is_file() else None)
+    # Load annotation dictionary
+    with args.annotation_json.open('r') as f:
+        annotDict = json.load(f)
+
+    df = convertAnnotatedVCFtoDF(args.vcf, annotDict)
+
+    # Convert DP to numeric
+    df['DP'] = pd.to_numeric(df['DP'], errors='coerce')
+
+    # Create variant identifier
+    df['identifier_variant'] = (
+        df['CHROM'].astype(str) + '_' +
+        df['POS'].astype(str) + '_' +
+        df['REF'].astype(str) + '_' +
+        df['ALT'].astype(str)
+    )
 
     if 'DP' not in df: raise ValueError('VCF has no DP field; cannot apply depth filter')
     df=df[df.DP.ge(args.min_depth)].copy()

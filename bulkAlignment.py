@@ -7,8 +7,8 @@ Created on Wed Sep 20 11:19:40 2023
 """
 
 import os
-import utils.alignmentPreprocessing as prep, normalize_fastq_extensions
-#from utils.miscellaneous import downloadFileFromURL
+import utils.alignmentPreprocessing as prep
+from utils.alignmentPreprocessing import normalize_fastq_extensions
 import sys
 import subprocess
 

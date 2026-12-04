@@ -14,7 +14,7 @@ base_colors = {
     'Intergenic': '#FBB463'
     }
 
-def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title):
+def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title, colors = base_colors):
     ''' Plot the VaCS distribution for an input dictionary (risk_by_method) for the
         methods specified in the list.
         e.g. risk_by_method['RNAseq']
@@ -23,15 +23,6 @@ def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title)
     plt.figure(figsize=(6, 4))
     bins = 50
     
-    base_colors = {
-        'WGS': '#496799',
-        'exomeSeq': '#F37B8F',
-        'RNAseq': '#1BB1AA',
-        'Exonic': '#8FD1BC',
-        'Intronic': '#AFA4CD',
-        'Intergenic': '#FBB463'
-        }
-
 
     # global bins shared by all methods
     all_data = np.concatenate([risk_by_method[m] for m in methods if len(risk_by_method[m])])
@@ -44,9 +35,9 @@ def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title)
            data,
            bins=bins,
            alpha=0.25,
-           edgecolor=base_colors[m],
+           edgecolor=colors[m],
            linewidth = 0.5,
-           color=base_colors[m]
+           color=colors[m]
        )
         
         plt.hist(
@@ -56,11 +47,11 @@ def plot_risk_score_distribution_multiplemethods(risk_by_method, methods, title)
             linewidth=1.5,       # thicker lines
             label=m,
             alpha = 0.8,
-            color=base_colors[m],
+            color=colors[m],
             log=True             # equivalent to plt.yscale("log")
         )
 
-    plt.xlabel("Risk score", fontsize=16)
+    plt.xlabel("VaCS", fontsize=16)
     plt.ylabel("Number of variants (log scale)", fontsize=16)
 
     plt.xticks(fontsize=16)
