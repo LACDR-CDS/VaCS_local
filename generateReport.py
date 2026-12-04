@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Generate a portable HTML report and optional FastQC ZIP."""
 import argparse
-from utils.variantScoring import DEFAULT_WEIGHTS, WEIGHT_WARNING, max_score, weights_from_env
 import base64
 import html
 import json
@@ -75,13 +74,13 @@ def main():
     # Embed all scored variants so filters can operate below the default threshold.
     data=json.dumps(json.loads(df.where(pd.notna(df),None).to_json(orient='records')),ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     # Per-gene noisy-OR, matching the original gamma=2 calculation.
-    gene_field = 'GENEINFO_resolved' if 'GENEINFO_resolved' in df.columns else ('gene' if 'gene' in df.columns else None)
+    gene_field = 'GENEINFO_resolved' if 'GENEINFO_resolved' in df.columns else ('GENEINFO' if 'GENEINFO' in df.columns else ('gene' if 'gene' in df.columns else None))
     gene_records = []
     if gene_field:
         work = df.copy()
         work['_gene'] = work[gene_field].fillna('').astype(str).str.strip()
         work['_score'] = pd.to_numeric(work['normalized_final_score'], errors='coerce').clip(0, 1)
-        work = work.loc[work['_gene'].ne('') & work['_score'].notna()]
+        work = work.loc[~work['_gene'].str.lower().isin(['', '-', '.', 'nan', 'none']) & work['_score'].notna()]
         for gene, group in work.groupby('_gene', sort=False):
             import numpy as np
             scores = group['_score'].to_numpy(dtype=float)
@@ -128,12 +127,22 @@ def main():
         import shutil
         shutil.copyfile(args.input,args.output.parent/full_csv)
     qc_button='<a class="button" href="fastqc_reports.zip" download>Download FastQC reports</a>' if fastqc.exists() else '<span class="muted">FastQC reports unavailable</span>'
-    weights = weights_from_env()
-    custom = weights != DEFAULT_WEIGHTS
+    weights = {
+        'AlphaMissense': {'Continuous score': '0–1'},
+        'ClinVar': {'Pathogenic': 1, 'Likely pathogenic': .9, 'Uncertain / conflicting': .5, 'Benign': 0},
+        'COSMIC': {'Confirmed somatic': 1, 'Reported somatic': .5, 'Unknown origin': .25},
+        'intOGen': {'Driver': 1, 'Passenger': .5},
+        'Location': {'Exon': 1, 'Intron': .5, 'Intergenic': 0},
+        'Gene': {'Tier 1': 2, 'Tier 2': 1.5, 'Other': 1},
+        'VEP': {'Loss of function': 2, 'Missense': 1.5, 'Synonymous': .1, 'UTR': .5, 'Splice region / intronic': .7, 'Noncoding / regulatory': .3, 'Unknown': 1},
+    }
     weight_rows = ''.join(
-        f'<tr style="{ "background:#fff4bb" if value != DEFAULT_WEIGHTS[group][label] else ""}"><td>{html.escape(group)}</td><td>{html.escape(label)}</td><td>{DEFAULT_WEIGHTS[group][label]:g}</td><td>{value:g}</td></tr>'
+        f'<tr><td>{html.escape(group)}</td><td>{html.escape(label)}</td><td>{html.escape(str(value))}</td></tr>'
         for group, entries in weights.items() for label, value in entries.items())
-    scoring_section = ('<section><h2>Scoring configuration</h2><p><b>' + ('Custom weights' if custom else 'Default weights') + '</b> · Maximum score: ' + f'{max_score(weights):.8g}' + '</p><p>VaCS = (pathogenicity + location × gene) × effect / maximum score</p>' + ('<p style="background:#fff4bb;padding:12px">'+html.escape(WEIGHT_WARNING)+'</p>' if custom else '') + '<details><summary>View annotation weights</summary><table><thead><tr><th>Source</th><th>Annotation</th><th>Default</th><th>Applied</th></tr></thead><tbody>'+weight_rows+'</tbody></table></details></section>')
+    scoring_section = ('<section><h2>Scoring configuration</h2><p><b>Default weights</b> · Maximum score: 12</p>'
+                       '<p>VaCS = (pathogenicity + location × gene) × effect / 12</p>'
+                       '<details><summary>View annotation weights</summary><table><thead><tr><th>Source</th><th>Annotation</th><th>Weight</th></tr></thead><tbody>'
+                       + weight_rows + '</tbody></table></details></section>')
     page='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Variant analysis — SAMPLE</title>
 <style>body{font:15px system-ui,sans-serif;color:#172033;background:#f5f7fb;margin:0}main{max-width:1300px;margin:30px auto;padding:0 24px}section{background:white;padding:22px;margin:20px 0;border:1px solid #e4e8ef;border-radius:12px}h1{margin-bottom:5px}.muted{color:#64748b}.cards{display:flex;gap:14px;flex-wrap:wrap}.card{background:white;border:1px solid #e4e8ef;border-radius:12px;padding:18px;min-width:170px}.card b{display:block;font-size:28px}.button{display:inline-block;padding:10px 14px;background:#234e85;color:white;text-decoration:none;border-radius:7px;margin:5px}input,select{padding:9px;border:1px solid #cbd5e1;border-radius:6px;margin:4px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid #e5e7eb;text-align:left}th{background:#f1f5f9;position:sticky;top:0}tr:hover{background:#f8fafc;cursor:pointer}.tablewrap{overflow:auto;max-height:650px}#detail{max-height:560px;overflow:auto;background:#f8fafc;border:1px solid #e4e8ef;border-radius:8px}#detail table{font-size:13px}#detail td:first-child{font-weight:600;width:38%;min-width:180px;color:#334155}#detail td:last-child{overflow-wrap:anywhere;white-space:pre-wrap}#detail tr:hover{cursor:default}label{display:inline-block;margin:5px}.score-mid{background:#fff4bb!important}.score-high{background:#ffdbad!important}.score-top{background:#f7c4c4!important}.gene-score{font-weight:700;text-align:center;min-width:90px}.gene-variants{min-width:320px;line-height:2.1}.variant-chip{display:inline-block;padding:1px 7px;margin:2px 5px 2px 0;border-radius:5px;border:1px solid #e2e8f0;white-space:nowrap}.gene-table td{vertical-align:top}.gene-table tr:hover{cursor:default}</style><script>PLOTLY</script></head><body><main><h1>Variant analysis report</h1><p class="muted">Sample: SAMPLE · Default minimum score: THRESHOLD · PASS variants, depth ≥10</p><p class="muted">Generated: REPORTGENERATED · CHROMCONVERSION</p>
 <div class="cards"><div class="card">Variants scored<b>TOTAL</b></div><div class="card">Score ≥0.4<b>COUNT04</b></div><div class="card">Score ≥0.5<b>COUNT05</b></div>SAMPLECARD</div>
