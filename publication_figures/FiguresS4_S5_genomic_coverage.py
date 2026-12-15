@@ -34,7 +34,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 
 #Load datasets
-datasetsDF = pd.read_csv('Datasets_Paper.xlsx')
+datasetsDF = pd.read_csv('publication_figures/Datasets_Paper.xlsx')
 datasets = datasetsDF.name
 methods = ['WGS', 'exomeSeq', 'RNAseq']
         

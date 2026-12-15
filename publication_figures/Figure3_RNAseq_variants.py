@@ -26,7 +26,7 @@ from utils.variantScoring import score_small, bucket_order, term_to_bucket, clas
 
 
 #Load datasets
-datasetsDF = pd.read_csv('Datasets_Paper.xlsx')
+datasetsDF = pd.read_csv('publication_figures/Datasets_Paper.xlsx')
 datasets = datasetsDF.name
 methods = ['WGS', 'exomeSeq', 'RNAseq']
         
@@ -1226,7 +1226,7 @@ ax.set_title("Variants unique to RNA", fontsize=20)
 
 plt.tight_layout()
 plt.rcParams["svg.fonttype"] = "none"
-plt.savefig('results/plots/paper/Fig3E.svg', bbox_inches='tight')
+plt.savefig('results/plots/Fig3E.svg', bbox_inches='tight')
 plt.show()
 
 

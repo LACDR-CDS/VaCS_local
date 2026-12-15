@@ -24,6 +24,7 @@ from matplotlib.colors import to_rgb, Normalize
 from matplotlib.cm import ScalarMappable
 import seaborn as sns
 from venn import venn
+from scipy.stats import spearmanr, bootstrap
 from utils.annotationFunctions import get_gtf_annotation_info
 from utils.publication_figures_utils import plot_risk_score_distribution_multiplemethods
 from utils.vcfConversion_old import processVCFstoDFs
@@ -856,13 +857,31 @@ sns.regplot(
     }
 )
 
-from scipy.stats import spearmanr
 
-rho, p = spearmanr(x[mask], y[mask])
+x_valid = x[mask].to_numpy()
+y_valid = y[mask].to_numpy()
+
+rho, p = spearmanr(x_valid, y_valid)
+
+# Bootstrap 95% confidence interval
+ci = bootstrap(
+    (x_valid, y_valid),
+    statistic=lambda a, b: spearmanr(a, b).statistic,
+    paired=True,
+    vectorized=False,
+    confidence_level=0.95,
+    n_resamples=1000,
+    method="percentile",
+    random_state=12
+).confidence_interval
+
+print(f"Spearman ρ = {rho:.4f}")
+print(f"95% CI: [{ci.low:.4f}, {ci.high:.4f}]")
 
 ax.text(
     0.98, 0.95,
-    f"Spearman ρ = {rho:.2f}",
+    f"Spearman ρ = {rho:.3f}\n"
+    f"95% CI [{ci.low:.4f}, {ci.high:.4f}]",
     transform=ax.transAxes,
     ha="right",
     va="top",

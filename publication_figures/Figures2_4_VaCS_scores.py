@@ -1553,3 +1553,57 @@ output_file.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(output_file, dpi=300, bbox_inches="tight")
 
 plt.show()
+
+#%% which genes increase pathway scores 
+
+contribution_records = []
+
+for pathway in pathway_order:
+
+    for sample in sample_order:
+
+        detected = (
+            hallmarks[pathway]
+            & genes_detected_by_sample[sample]
+            & risk_genes
+        )
+
+        if not detected:
+            continue
+
+        scores = risk_mat.loc[sorted(detected), sample]
+
+        total_score = scores.sum()
+        n_detected = len(detected)
+
+        for gene, score in scores.items():
+
+            contribution_records.append({
+                "pathway": pathway,
+                "sample": sample,
+                "gene": gene,
+                "gVaCS": score,
+                "contribution_to_score": score / n_detected,
+                "pct_contribution": (
+                    100 * score / total_score
+                    if total_score > 0 else 0
+                )
+            })
+
+hallmark_gene_contributions = (
+    pd.DataFrame(contribution_records)
+    .sort_values(
+        ["pathway", "sample", "gVaCS"],
+        ascending=[True, True, False]
+    )
+    .reset_index(drop=True)
+)
+
+top_contributors = (
+    hallmark_gene_contributions
+    .groupby(["pathway", "sample"])
+    .head(10)
+    .reset_index(drop=True)
+)
+
+top_contributors.to_csv('results/pathway_contributions.csv')
