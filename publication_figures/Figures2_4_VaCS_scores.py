@@ -29,7 +29,7 @@ from utils.publication_figures_utils import plot_risk_score_distribution_multipl
 
 
 #Load datasets
-datasetsDF = pd.read_csv('Datasets_Paper.xlsx')
+datasetsDF = pd.read_csv('publication_figures/Datasets_Paper.xlsx')
 datasets = datasetsDF.name
 methods = ['WGS', 'exomeSeq', 'RNAseq']
         
@@ -95,8 +95,8 @@ risk_all = {m: [] for m in methods}   # method -> list of arrays
 
 for key in tqdm.tqdm(datasets):
     for method in methods:
-        #v = pd.read_csv(f'results/{key}_{method}/report/all_variants_scored.csv.gz', compression = 'gzip') 
-        v = pd.read_csv(f'results/{key}_{method}/scored_variants_smallscore.csv.gz', compression = 'gzip') 
+        v = pd.read_csv(f'results/{key}_{method}/report/all_variants_scored.csv.gz', compression = 'gzip') 
+        #v = pd.read_csv(f'results/{key}_{method}/scored_variants_smallscore.csv.gz', compression = 'gzip') 
         #Specify key and method
         v['sample'] = key
         v['method'] = method
@@ -184,9 +184,7 @@ merged = merged[["gene"] + sample_cols]
 
 #%% show all captured variants by risk and expression
 
-
-
-#all_variants= pd.read_csv('risk_vars.csv.gz', compression = 'gzip', index_col= 0)
+all_variants= pd.read_csv('risk_vars.csv.gz', compression = 'gzip', index_col= 0)
 
 
 high_risk = all_variants[
@@ -394,7 +392,8 @@ plt.show()
 # ---------------------------------
 # 1. Keep only what is needed
 # ---------------------------------
-all_variants= pd.read_csv('risk_vars.csv.gz', compression = 'gzip', index_col= 0)
+#all_variants= pd.read_csv('risk_vars.csv.gz', compression = 'gzip', index_col= 0)
+all_variants= pd.read_csv('results/risk.csv.gz', compression = 'gzip', index_col= 0)
 
 # optional but often helps memory
 all_variants['sample'] = all_variants['sample'].astype('category')
@@ -403,13 +402,13 @@ all_variants['method'] = all_variants['method'].astype('category')
 # ---------------------------------
 # 2. Remove rows without gene
 # ---------------------------------
-all_variants = all_variants[all_variants['gene'].notna()].copy()
+all_variants = all_variants[all_variants['GENEINFO_resolved'].notna()].copy()
 
 # ---------------------------------
 # 3. Keep one row per sample + variant + method
 #    This is much cheaper than a groupby
 # ---------------------------------
-all_variants = all_variants.drop_duplicates(subset=['sample', 'variant', 'method'])
+all_variants = all_variants.drop_duplicates(subset=['sample', 'identifier_variant', 'method'])
 
 # ---------------------------------
 # 4. Build a fast expression lookup
@@ -430,7 +429,15 @@ all_variants['expression'] = [
 ]
 
 
-all_variants['expression']  = all_variants['expression'].fillna(0)
+
+all_variants['expression'] = [
+    expr_lookup.get((g, s), np.nan)
+    for g, s in zip(
+        all_variants['GENEINFO_resolved'],
+        all_variants['sample']
+    )
+]
+
 
 plot_order = ['WGS', 'exomeSeq', 'RNAseq']
 palette = {
@@ -443,13 +450,15 @@ palette = {
 # 6. Optional: subsample for plotting speed
 #    Violin shape will look the same with enough points
 # ---------------------------------
-max_per_method = 100000
+#max_per_method = 100000
 
-df_plot = (
-    all_variants.groupby('method', group_keys=False)
-      .apply(lambda x: x.sample(min(len(x), max_per_method), random_state=12))
-      .copy()
-)
+# df_plot = (
+#     all_variants.groupby('method', group_keys=False)
+#       .apply(lambda x: x.sample(min(len(x), max_per_method), random_state=12))
+#       .copy()
+# )
+
+df_plot = all_variants
 
 # ---------------------------------
 # 7. Plot
@@ -568,22 +577,57 @@ pct_vs_WGS_gt1 = (
 ) * 100
 
 
+# with open("percentage_increase_summary.txt", "w") as f:
+#     f.write("Percentage increase of RNAseq vs exomeSeq and WGS\n")
+#     f.write("=================================================\n\n")
+
+#     f.write("gt0\n")
+#     f.write("----\n")
+#     f.write(f"RNAseq vs exomeSeq: {pct_vs_exome_gt0:.2f}%\n")
+#     f.write(f"RNAseq vs WGS: {pct_vs_WGS_gt0:.2f}%\n\n")
+
+#     f.write("gt1\n")
+#     f.write("----\n")
+#     f.write(f"RNAseq vs exomeSeq: {pct_vs_exome_gt1:.2f}%\n")
+#     f.write(f"RNAseq vs WGS: {pct_vs_WGS_gt1:.2f}%\n")
+
+
 with open("percentage_increase_summary.txt", "w") as f:
+
     f.write("Percentage increase of RNAseq vs exomeSeq and WGS\n")
     f.write("=================================================\n\n")
 
-    f.write("gt0\n")
-    f.write("----\n")
-    f.write(f"RNAseq vs exomeSeq: {pct_vs_exome_gt0:.2f}%\n")
-    f.write(f"RNAseq vs WGS: {pct_vs_WGS_gt0:.2f}%\n\n")
+    for threshold in ['gt_0', 'gt_1']:
 
-    f.write("gt1\n")
-    f.write("----\n")
-    f.write(f"RNAseq vs exomeSeq: {pct_vs_exome_gt1:.2f}%\n")
-    f.write(f"RNAseq vs WGS: {pct_vs_WGS_gt1:.2f}%\n")
+        f.write(f"Expression {threshold.replace('gt_', '> ')}\n")
+        f.write("--------------------------------\n")
 
+        rna = counts_wide[f'n_expr_{threshold}_RNAseq']
 
+        for method in ['exomeSeq', 'WGS']:
 
+            comparator = counts_wide[
+                f'n_expr_{threshold}_{method}'
+            ].replace(0, np.nan)
+
+            # Percentage increase per dataset
+            pct = ((rna - comparator) / comparator) * 100
+
+            # Mean and SD across datasets
+            mean_pct = pct.mean()
+            sd_pct = pct.std(ddof=1)
+            n = pct.count()
+
+            line = (
+                f"RNAseq vs {method}: "
+                f"{mean_pct:.2f} ± {sd_pct:.2f}% "
+                f"(mean ± SD, n={n})"
+            )
+
+            print(line)
+            f.write(line + "\n")
+
+        f.write("\n")
 
 
 
@@ -776,28 +820,85 @@ print(sorted(our_only))
 
 #%% GENE SCORE WITH noisy-OR and contrast transform 
 
-#all_variants= pd.read_csv('risk_vars.csv.gz', compression = 'gzip', index_col= 0)
-# subset to RNAseq only
-df = all_variants.loc[all_variants['method'] == 'RNAseq'].copy()
+#Load and combine all scored variants
 
-## load tissue scores 
-tissue_variants = pd.read_csv('tissue_vars.csv.gz', compression = 'gzip',  index_col= 0)
-
-df["class"] = "iPSC"
-tissue_variants["class"] = "Tissue"
-
-df = pd.concat(
-    [df, tissue_variants],
-    ignore_index=True
+other_samples = pd.read_csv(
+    'publication_figures/Datasets_Paper_Fig4.xlsx'
 )
 
+df = []
+
+# ---------------------------------
+# 1. Load other samples
+# ---------------------------------
+for _, row in tqdm.tqdm(other_samples.iterrows(), total=len(other_samples)):
+
+    key = row['name']
+
+    v = pd.read_csv(
+        f'results/{key}/GATK/report/all_variants_scored.csv.gz',
+        compression='gzip',
+        index_col=0
+    )
+
+    v['sample'] = key
+    v['class'] = row['type']
+
+    df.append(v)
+
+# ---------------------------------
+# 2. Load iPSC samples
+# ---------------------------------
+datasets = pd.read_csv(
+    'publication_figures/Datasets_Paper.xlsx'
+)['name']
+
+for dataset in tqdm.tqdm(datasets):
+
+    key = f'{dataset}_RNAseq'
+
+    v = pd.read_csv(
+        f'results/{key}/GATK/report/all_variants_scored.csv.gz',
+        compression='gzip',
+        index_col=0
+    )
+
+    v['sample'] = dataset
+    v['class'] = 'iPSCs'
+    df.append(v)
+
+# ---------------------------------
+# 3. Concatenate all variants
+# ---------------------------------
+df = pd.concat(df, ignore_index=True)
+
+# ---------------------------------
+# 4. Check sample and variant counts
+# ---------------------------------
+print(df.groupby('class').agg(
+    n_samples=('sample', 'nunique'),
+    n_variants=('sample', 'size')
+))
+
+#%%
+
+#GENE-LEVEL SCORE
 gamma = 2
-df["risk_score_transformed"] = df["risk_score"] ** gamma
+df["risk_score_transformed"] = df["normalized_final_score"] ** gamma
 
 sample_class = (
     df[["sample", "class"]]
     .drop_duplicates()
     .set_index("sample")["class"]
+)
+
+# Harmonize gene annotations across datasets
+missing_values = ["", "-", ".", "nan", "None", "NA"]
+
+df["gene"] = (
+    df["GENEINFO_resolved"]
+    .replace(missing_values, np.nan)
+    .fillna(df["GENEINFO"].replace(missing_values, np.nan))
 )
 
 def noisy_or(scores):
@@ -817,24 +918,67 @@ mat = gene_sample_noisyor.loc[gene_sample_noisyor.sum(axis=1) > 0].copy()
 
 # select top genes by MAX gene-level noisy-OR score across iPSC samples
 
-ipsc_samples = sample_class[sample_class == "iPSC"].index
+ipsc_samples = sample_class[sample_class == "iPSCs"].index
 mat_ipsc = mat[ipsc_samples]
-# select top genes by MAX gene-level noisy-OR score across samples
-top_n = 50
 
-gene_max = mat.max(axis=1)   # max per gene across samples
-top_genes = gene_max.sort_values(ascending=False).head(top_n).index
+## gene selection
 
-gene_max = mat_ipsc.max(axis=1)
+# ---------------------------------
+top_n = 25
 
-top_genes = (
+# Genes explicitly discussed in the manuscript
+required_genes = [
+    # DNA damage response and genome maintenance
+    "TP53", "ATM", "ATR", "BRCA1", "FANCA", "BARD1",
+
+    # Growth and survival signaling
+    "RET", "AKT1", "PTCH1", "TSC1",
+
+    # Epigenetic regulation
+    "ARID2", "EP300"
+]
+
+# Maximum gene-level score across iPSC lines
+gene_max = mat_ipsc.max(axis=1).sort_values(ascending=False)
+
+# Check availability of required genes
+required_present = [gene for gene in required_genes if gene in mat.index]
+required_missing = [gene for gene in required_genes if gene not in mat.index]
+
+if required_missing:
+    print("Missing required genes:", required_missing)
+
+# Fill remaining positions with highest-scoring genes
+additional_genes = (
     gene_max
-    .sort_values(ascending=False)
-    .head(top_n)
+    .drop(index=required_present, errors="ignore")
+    .head(max(0, top_n - len(required_present)))
     .index
+    .tolist()
 )
 
-mat_sub = mat.loc[top_genes]   # keep all samples in heatmap
+# Combine and rank by maximum iPSC score
+selected_genes = required_present + additional_genes
+
+top_genes = (
+    gene_max.loc[selected_genes]
+    .sort_values(ascending=False)
+    .index
+)
+# Exclude CAR-T and T cells from visualization only
+excluded_classes = ["CAR-T", "T cells"]
+
+excluded_samples = sample_class[
+    sample_class.isin(excluded_classes)
+].index
+
+# Subset heatmap
+mat_sub = mat.loc[top_genes].drop(
+    columns=excluded_samples,
+    errors="ignore"
+)
+
+
 
 from matplotlib.colors import LinearSegmentedColormap
 
@@ -849,30 +993,64 @@ custom_reds = LinearSegmentedColormap.from_list(
     ]
 )
 
+# Define desired class order
+class_order = ["iPSCs", "iPSC_inhouse", "tissue"]
+
+# Get class labels for samples included in the heatmap
+sample_order = sample_class.reindex(mat_sub.columns)
+
+# Sort samples by class
+ordered_samples = (
+    sample_order
+    .sort_values(
+        key=lambda x: pd.Categorical(
+            x,
+            categories=class_order,
+            ordered=True
+        ),
+        kind="stable"
+    )
+    .index
+)
+
+# Reorder heatmap columns
+mat_sub = mat_sub.loc[:, ordered_samples]
+
 # clustermap
 g = sns.clustermap(
     mat_sub,
     cmap=custom_reds,
     metric="euclidean",
     method="average",
-    col_cluster=True,
+    col_cluster=False,
     row_cluster=False,
-    figsize=(16, 25),
+    figsize=(16, 15),
     xticklabels=True,
     yticklabels=True,
     dendrogram_ratio=(0.15, 0.12),
     cbar_kws={"label": "Gene-level risk score (noisy-OR)"}
 )
 
+ordered_classes = sample_class.reindex(mat_sub.columns)
+
+for i in range(1, len(ordered_classes)):
+    if ordered_classes.iloc[i] != ordered_classes.iloc[i - 1]:
+        g.ax_heatmap.axvline(
+            i,
+            color="black",
+            linewidth=1.2
+        )
+
 g.ax_heatmap.set_xlabel("Samples")
 g.ax_heatmap.set_ylabel("Genes")
 
 plt.rcParams["svg.fonttype"] = "none"
+
 plt.savefig(
     "results/plots/Fig4D.svg",
     bbox_inches="tight"
 )
-plt.show()
+
 
 
 
@@ -920,13 +1098,11 @@ for _, dataset in datasets.iterrows():
 
     print(sample, data_class)
 
-    if data_class == "iPSC":
+    if data_class == "iPSCs":
         #bam = Path(f"data/{sample}_RNAseq/STARaligner/Aligned_sorted.out.bam")
         bam = Path(f"results/{sample}_RNAseq/GATK/HCbamout.bam")
-    elif data_class == "Tissue":
-        bam = Path(f"results/{sample}/STARaligner/GATK/HCbamout.bam")
     else:
-        raise ValueError(f"Unknown class for {sample}: {data_class}")
+        bam = Path(f"results/{sample}/GATK/HCbamout.bam")
 
     if not bam.exists():
         print(f"Skipping {sample}: BAM not found: {bam}")
@@ -994,23 +1170,44 @@ sample_scores = sample_scores.sort_values(ascending=True)
 sample_scores.to_csv("results/sample_wide_risk_scores.csv", header=["sample_wide_score"])
 
 #%% bar plot sample-level scores
-# ------------------------------------------------------------
-# 1. Load scores
-# ------------------------------------------------------------
-
 df = pd.read_csv(
     "results/sample_wide_risk_scores.csv",
     index_col=0
 )
 
 df.columns = ["score"]
-df["group"] = df.index.map(
-    lambda x: "Tissue" if str(x).startswith("E") else "iPSC"
+
+
+# Assign sample classifications
+sample_class = {name: "iPSC" for name in datasets}
+
+sample_class.update(
+    other_samples.set_index("name")["type"].to_dict()
 )
+
+# Assign groups
+df["group"] = df.index.map(sample_class)
+
+# Combine public and in-house iPSCs
+df["group"] = df["group"].replace({
+    "iPSC_inhouse": "iPSC",
+    "tissue": "Tissue"
+})
+
+# Check for unclassified samples
+print("Unclassified samples:", df.index[df["group"].isna()].tolist())
+
+# Check sample counts per group
+print(df["group"].value_counts())
+
 selected_samples = [
     "HPSI0913i-diku_1",
     "HPSI0514i-tert_1",
-    "ERR030872"
+    "ERR030872",
+    "Donor1_RNAseq",
+    "Donor2_RNAseq",
+    "CART_07",
+    "START_07"
 ]
 
 # ------------------------------------------------------------
@@ -1018,22 +1215,27 @@ selected_samples = [
 # ------------------------------------------------------------
 
 bar_colors = {
-    "iPSC": "#F48C66",
-    "Tissue": "#A7C26B"
+    "iPSC":    "#F48C66",  # Orange
+    "Tissue":  "#A7C26B",  # Green
+    "CAR-T":   "#6D91CB",  # Blue
+    "T cells": "#AD91C7"   # Purple
 }
 
 dot_colors = {
-    "iPSC": "#B84E2A",
-    "Tissue": "#587A28"
+    "iPSC":    "#B84E2A",
+    "Tissue":  "#587A28",
+    "CAR-T":   "#345C99",
+    "T cells": "#BD4B87"
 }
 
-groups = ["iPSC", "Tissue"]
+# Order of bars
+groups = ["iPSC", "Tissue", "T cells", "CAR-T"]
+# Check group assignments
+print(df.groupby("group")["score"].agg(["count", "mean", "std"]))
 
-# ------------------------------------------------------------
-# 3. Plot
-# ------------------------------------------------------------
-
-fig, ax = plt.subplots(figsize=(5, 4))
+# Check for unmatched sample names
+print("Unmatched samples:", df.index[df["group"].isna()].tolist())
+fig, ax = plt.subplots(figsize=(6, 4))
 
 rng = np.random.default_rng(42)
 
@@ -1090,8 +1292,18 @@ for i, group in enumerate(groups):
 # 4. Formatting
 # ------------------------------------------------------------
 
+group_labels = {
+    "iPSC": "iPSC lines",
+    "Tissue": "Tissue",
+    "T cells": "T cells",
+    "CAR-T": "CAR-T"
+}
+
 ax.set_xticks(range(len(groups)))
-ax.set_xticklabels(["iPSC lines", "Tissue"], fontsize=14)
+ax.set_xticklabels(
+    [group_labels[g] for g in groups],
+    fontsize=14
+)
 
 ax.set_ylabel(
     "Sample-wide cumulative gene risk score",
@@ -1103,7 +1315,7 @@ ax.tick_params(axis="y", labelsize=12)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-ax.set_xlim(-0.5, 1.7)
+ax.set_xlim(-0.5, len(groups) - 0.5)
 ax.set_ylim(bottom=0)
 
 plt.rcParams["svg.fonttype"] = "none"
@@ -1116,231 +1328,212 @@ plt.savefig(
 )
 
 plt.show()
+#%% pathway-level scores
 
-#%% decunstruct in pathways from hallmark
+# ------------------------------------------------------------
+# 1. Settings
+# ------------------------------------------------------------
 
-# -----------------------------
-# Inputs
-# -----------------------------
-
-gmt_file = (
+gmt_file = Path(
     "data/resources/msigdb_v2025.1.Hs_files_to_download_locally/"
     "msigdb_v2025.1.Hs_GMTs/h.all.v2025.1.Hs.symbols.gmt"
 )
 
-# gene_sample_noisyor:
-# index = gene symbols
-# columns = samples
-# values = gene-level risk scores
-risk_mat = gene_sample_noisyor.copy()
+gene_threshold = 10
+size_scale = 3
+
+# Sample identifiers and display labels (in plotting order)
+sample_labels = {
+    "ERR030872": "ERR030872",
+    "HPSI0514i-tert_1": "HPSI0514i\ntert_1",
+    "HPSI0913i-diku_1": "HPSI0913i\ndiku_1",
+    "Donor1_RNAseq": "Donor1",
+    "Donor2_RNAseq": "Donor2",
+    "CART_07": "CART_07"
+}
+
+# Selected pathways and display labels (in plotting order)
+pathway_labels = {
+
+    # Genome maintenance and cell-cycle regulation
+    "HALLMARK_DNA_REPAIR": "DNA repair",
+    "HALLMARK_P53_PATHWAY": "p53 pathway",
+    "HALLMARK_APOPTOSIS": "Apoptosis",
+    "HALLMARK_G2M_CHECKPOINT": "G2/M checkpoint",
+    "HALLMARK_MYC_TARGETS_V1": "MYC targets V1",
+
+    # Developmental and oncogenic signaling
+    "HALLMARK_HEDGEHOG_SIGNALING": "Hedgehog signaling",
+    "HALLMARK_NOTCH_SIGNALING": "Notch signaling",
+    "HALLMARK_WNT_BETA_CATENIN_SIGNALING": "Wnt/β-catenin signaling",
+    "HALLMARK_TGF_BETA_SIGNALING": "TGF-β signaling",
+    "HALLMARK_PI3K_AKT_MTOR_SIGNALING": "PI3K/AKT/mTOR signaling",
+
+    # Immune function
+    "HALLMARK_IL2_STAT5_SIGNALING": "IL-2/STAT5 signaling"
+}
+
+custom_reds = LinearSegmentedColormap.from_list(
+    "custom_reds",
+    ["#FFFFFF", "#D66060", "#B30C0C", "#991111", "#4C0202"]
+)
 
 
-# -----------------------------
-# Read GMT file
-# -----------------------------
+# ------------------------------------------------------------
+# 2. Load selected hallmark gene sets
+# ------------------------------------------------------------
 
-def read_gmt(path):
-    pathways = {}
-    with open(path, "r") as f:
-        for line in f:
-            parts = line.strip().split("\t")
-            pathway = parts[0]
-            genes = parts[2:]  # parts[1] is description/link
-            pathways[pathway] = genes
-    return pathways
+hallmarks = {}
+
+with open(gmt_file) as f:
+    for line in f:
+        pathway, description, *genes = line.strip().split("\t")
+
+        if pathway in pathway_labels:
+            hallmarks[pathway] = set(genes)
+
+pathway_order = [
+    pathway for pathway in pathway_labels
+    if pathway in hallmarks
+]
+
+print("Missing pathways:", set(pathway_labels) - set(hallmarks))
 
 
-hallmarks = read_gmt(gmt_file)
-
-
-# -----------------------------
-# Calculate hallmark scores
-# -----------------------------
-
-records = []
+# ------------------------------------------------------------
+# 3. Load detected genes for selected samples
+# ------------------------------------------------------------
 
 genes_detected_by_sample = {}
 
-for _, dataset in datasets.iterrows():
-    sample = dataset["sample"]
+for sample in sample_labels:
+
+    if sample not in gene_sample_noisyor.columns:
+        print(f"Missing risk scores: {sample}")
+        continue
+
     fc_file = Path(
-        f"data/{sample}/featureCounts_gene_body/{sample}.gene_body_counts.txt"
+        f"data/{sample}/featureCounts_gene_body/"
+        f"{sample}.gene_body_counts.txt"
     )
 
     if not fc_file.exists():
-        print(f"Missing: {fc_file}")
+        print(f"Missing gene counts: {sample}")
         continue
 
     counts = pd.read_csv(fc_file, sep="\t", comment="#")
-    count_col = counts.columns[-1]
 
-    detected = set(
-        counts.loc[counts[count_col] >= gene_threshold, "Geneid"]
+    genes_detected_by_sample[sample] = set(
+        counts.loc[
+            counts.iloc[:, -1] >= gene_threshold,
+            "Geneid"
+        ]
     )
 
-    genes_detected_by_sample[sample] = detected
+    print(
+        f"{sample}: "
+        f"{len(genes_detected_by_sample[sample]):,} detected genes"
+    )
+
+sample_order = list(genes_detected_by_sample)
+
+risk_mat = gene_sample_noisyor[sample_order].copy()
+risk_genes = set(risk_mat.index)
+
+
+# ------------------------------------------------------------
+# 4. Calculate pathway-level scores
+# ------------------------------------------------------------
 
 records = []
 
-for pathway, genes in hallmarks.items():
+for pathway in pathway_order:
 
-    pathway_genes = set(genes)
-    genes_in_matrix = sorted(pathway_genes.intersection(risk_mat.index))
+    pathway_genes = hallmarks[pathway]
 
-    if len(genes_in_matrix) == 0:
-        continue
+    for sample in sample_order:
 
-    for sample in risk_mat.columns:
-
-        detected_genes = genes_detected_by_sample[sample]
-
-        detected_hallmark_genes = sorted(
+        detected = (
             pathway_genes
-            .intersection(detected_genes)
-            .intersection(risk_mat.index)
+            & genes_detected_by_sample[sample]
+            & risk_genes
         )
 
-        n_detected_hallmark = len(detected_hallmark_genes)
-        n_total_hallmark = len(pathway_genes)
+        n_detected = len(detected)
+        n_total = len(pathway_genes)
 
-        if n_detected_hallmark == 0:
-            score = 0
-        else:
-            score = (
-                risk_mat.loc[detected_hallmark_genes, sample].sum()
-                / n_detected_hallmark
-            )
-
-        pct_hallmark_detected = (
-            100 * n_detected_hallmark / n_total_hallmark
+        score = (
+            risk_mat.loc[sorted(detected), sample].mean()
+            if n_detected > 0 else 0
         )
 
         records.append({
             "pathway": pathway,
             "sample": sample,
             "score": score,
-            "pct_hallmark_detected": pct_hallmark_detected,
-            "n_detected_hallmark": n_detected_hallmark,
-            "n_total_hallmark": n_total_hallmark
+            "pct_hallmark_detected": 100 * n_detected / n_total,
+            "n_detected_hallmark": n_detected,
+            "n_total_hallmark": n_total
         })
 
 hallmark_scores = pd.DataFrame(records)
 
-from matplotlib.colors import LinearSegmentedColormap
 
-custom_reds = LinearSegmentedColormap.from_list(
-    "custom_reds",
-    [
-        "#FFFFFF",  # white
-        "#D66060",
-        "#B30C0C",
-        "#991111",
-        '#4C0202'
-    ]
-)
+# ------------------------------------------------------------
+# 5. Plot
+# ------------------------------------------------------------
 
+x_map = {sample: i for i, sample in enumerate(sample_order)}
+y_map = {pathway: i for i, pathway in enumerate(pathway_order)}
 
-selected_samples = [
-    "HPSI0913i-diku_1",
-    "HPSI0514i-tert_1",
-    "ERR030872"
-]
-
-hallmark_scores_small = hallmark_scores[
-    hallmark_scores["sample"].isin(selected_samples)
-].copy()
-
-
-## terms of interest
-interesting = [
-    "HALLMARK_DNA_REPAIR",
-    "HALLMARK_P53_PATHWAY",
-    "HALLMARK_E2F_TARGETS",
-    "HALLMARK_G2M_CHECKPOINT",
-    "HALLMARK_MITOTIC_SPINDLE",
-    "HALLMARK_MYC_TARGETS_V1",
-    "HALLMARK_MYC_TARGETS_V2",
-    "HALLMARK_HEDGEHOG_SIGNALING",
-    "HALLMARK_NOTCH_SIGNALING",
-    "HALLMARK_WNT_BETA_CATENIN_SIGNALING",
-    "HALLMARK_TGF_BETA_SIGNALING",
-    "HALLMARK_MTORC1_SIGNALING",
-    "HALLMARK_PI3K_AKT_MTOR_SIGNALING",
-    "HALLMARK_KRAS_SIGNALING_UP"
-]
-
-hallmark_scores_smaller = hallmark_scores_small[
-    hallmark_scores_small["pathway"].isin(interesting)
-].copy()
-
-
-hallmark_scores_smaller["pathway_clean"] = (
-    hallmark_scores_smaller["pathway"]
-    .str.replace("HALLMARK_", "", regex=False)
-)
-
-sample_order = [
-    "ERR030872",
-    "HPSI0514i-tert_1",
-    "HPSI0913i-diku_1"
-]
-
-x_map = {
-    "ERR030872": 0.2,
-    "HPSI0514i-tert_1": 0.5,
-    "HPSI0913i-diku_1": 0.8
-}
-
-
-hallmark_scores_smaller["xpos"] = hallmark_scores_smaller["sample"].map(x_map)
-
-fig, ax = plt.subplots(figsize=(4.5, 6))
+fig, ax = plt.subplots(figsize=(6, 5))
 
 sc = ax.scatter(
-    hallmark_scores_smaller["xpos"],
-    hallmark_scores_smaller["pathway_clean"],
-    c=hallmark_scores_smaller["score"],
+    x=hallmark_scores["sample"].map(x_map),
+    y=hallmark_scores["pathway"].map(y_map),
+    c=hallmark_scores["score"],
+    s=hallmark_scores["pct_hallmark_detected"] * size_scale,
     cmap=custom_reds,
-    s=hallmark_scores_smaller["pct_hallmark_detected"] * 3,
     edgecolors="black",
-    linewidths=0.3
+    linewidths=0.3,
 )
 
-# colorbar
-cbar = plt.colorbar(
-    sc,
-    ax=ax,
-    shrink=0.55
-)
-cbar.set_label("Normalized risk score")
-
-plt.xticks(
-    [0.2, 0.5, 0.8],
-    ["ERR030872", "HPSI0514i-tert_1", "HPSI0913i-diku_1"],
+# Sample axis
+ax.set_xticks(range(len(sample_order)))
+ax.set_xticklabels(
+    [sample_labels[s] for s in sample_order],
     rotation=90
 )
-plt.xlim (0, 1)
-plt.xlabel("")
-plt.ylabel("")
+ax.set_xlim(-0.5, len(sample_order) - 0.5)
 
-size_scale = 3
+# Pathway axis
+ax.set_yticks(range(len(pathway_order)))
+ax.set_yticklabels(
+    [pathway_labels[p] for p in pathway_order]
+)
+ax.set_ylim(len(pathway_order) - 0.5, -0.5)
 
+# Colorbar
+cbar = fig.colorbar(sc, ax=ax, shrink=0.55)
+cbar.set_label("Normalized risk score")
+
+# Dot-size legend
 legend_sizes = [10, 50, 100]
 
 handles = [
-    plt.scatter(
-        [],
-        [],
-        s=max(1, s * size_scale),
+    ax.scatter(
+        [], [],
+        s=size * size_scale,
         color="gray",
-        edgecolors="black"
+        edgecolors="black",
+        linewidths=0.3
     )
-    for s in legend_sizes
+    for size in legend_sizes
 ]
 
 ax.legend(
     handles,
-    [f"{s}%" for s in legend_sizes],
+    [f"{size}%" for size in legend_sizes],
     title="% pathway detected",
     loc="upper left",
     bbox_to_anchor=(1.4, 0.7),
@@ -1348,15 +1541,15 @@ ax.legend(
 )
 
 
+# ------------------------------------------------------------
+# 6. Save
+# ------------------------------------------------------------
+
 plt.rcParams["svg.fonttype"] = "none"
 
-plt.savefig(
-    "results/Fig4F.svg",
-    dpi=300,
-    bbox_inches="tight"
-)
+output_file = Path("results/plots/Fig4F.svg")
+output_file.parent.mkdir(parents=True, exist_ok=True)
+
+fig.savefig(output_file, dpi=300, bbox_inches="tight")
 
 plt.show()
-   
-
-    

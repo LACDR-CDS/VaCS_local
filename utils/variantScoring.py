@@ -3,7 +3,9 @@ import pandas as pd
 import math
 import json
 import os
+from tqdm.auto import tqdm
 
+tqdm.pandas()
 
 pathToCosmicGeneCensus = 'data/resources/Cosmic_CancerGeneCensus_v99_GRCh38.tsv.gz'
 CosmicGenes = pd.read_csv(pathToCosmicGeneCensus, compression = 'gzip', sep = '\t')

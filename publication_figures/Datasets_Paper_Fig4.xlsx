@@ -1,0 +1,12 @@
+name,type
+Donor1_RNAseq,iPSC_inhouse
+Donor2_RNAseq,iPSC_inhouse
+ERR030873,tissue
+ERR030872,tissue
+ERR030887,tissue
+ERR030878,tissue
+ERR030886,tissue
+CART_07,CAR-T
+CART_25,CAR-T
+START_07,T cells
+START_25,T cells

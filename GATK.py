@@ -214,8 +214,8 @@ command = 'gatk VariantFiltration\
 			-O {}'.format (pathToReference,
                            os.path.join (pathToTemp, "variants.vcf.gz"),
                            os.path.join (pathToOutputDir, "variants.vcf.gz"))
-subprocess.check_call(command, shell=True)
 
+subprocess.check_call(command, shell=True)
          
 writeTime (pathToTimer, time.strftime("%D %H:%M:%S", time.localtime()), 'Finished VariantFiltration' , 'a')
   
